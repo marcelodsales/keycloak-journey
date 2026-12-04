@@ -30,6 +30,7 @@ builder.Services.AddAuthentication(options =>
     options.Scope.Add("openid");
     options.Scope.Add("profile");
     options.PushedAuthorizationBehavior = PushedAuthorizationBehavior.Disable;
+    options.MapInboundClaims = false;
     options.TokenValidationParameters.NameClaimType = "name";
     options.BackchannelHttpHandler = new HttpClientHandler
     {
@@ -89,6 +90,6 @@ app.MapGet("/staff-schedules", (HttpContext ctx) =>
         new { Name = "Dr. Moreau", Shift = "Morning", Department = "Cardiology" },
         new { Name = "Nurse Ferrara", Shift = "Night", Department = "Emergency" }
     }});
-}).RequireAuthorization(policy => policy.RequireRole("clinical-admin"));
+}).RequireAuthorization(policy => policy.RequireRole("clinic-admin"));
 
 app.Run();
