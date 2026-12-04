@@ -1,0 +1,9 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: mediterranean-kc
+  namespace: mediterranean-prod
+spec:
+  update:
+    strategy: Auto
+  instances: 2

@@ -1,0 +1,33 @@
+apiVersion: infinispan.org/v1
+kind: Infinispan
+metadata:
+  name: infinispan
+  namespace: mediterranean
+spec:
+  replicas: 3
+  service:
+    type: DataGrid
+    sites:
+      local:
+        name: site-a
+        expose:
+          type: LoadBalancer
+        maxRelayNodes: 128
+        encryption:
+          transportKeyStore:
+            secretName: xsite-keystore-secret
+            alias: xsite
+            filename: keystore.p12
+          routerKeyStore:
+            secretName: xsite-keystore-secret
+            alias: xsite
+            filename: keystore.p12
+          trustStore:
+            secretName: xsite-truststore-secret
+            filename: truststore.p12
+      locations:
+        - name: site-b
+          clusterName: infinispan
+          namespace: mediterranean
+          url: kubernetes://api.site-b.mediterranean.internal:6443
+          secretName: xsite-token-secret

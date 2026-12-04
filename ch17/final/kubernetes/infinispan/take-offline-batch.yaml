@@ -1,0 +1,10 @@
+apiVersion: infinispan.org/v2beta1
+kind: Batch
+metadata:
+  name: take-offline-site-b
+  namespace: mediterranean
+spec:
+  cluster: infinispan
+  config: |
+    site take-offline --all-caches --site=site-b
+    site status --all-caches --site=site-b

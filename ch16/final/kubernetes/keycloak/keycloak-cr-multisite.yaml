@@ -1,0 +1,60 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: mediterranean-kc
+  namespace: mediterranean
+spec:
+  hostname:
+    hostname: https://auth.mediterranean.com
+    admin: https://auth-admin.mediterranean.internal
+  http:
+    tlsSecret: keycloak-tls-secret
+  truststores:
+    corporate-ca:
+      secret:
+        name: corporate-ca-pem
+  instances: 2
+  image: registry.mediterranean.internal/keycloak/keycloak-mediterranean:26.8.2-5
+  startOptimized: true
+  db:
+    vendor: postgres
+    url: jdbc:postgresql://postgresql-prod.database.svc.cluster.local:5432/keycloak
+    usernameSecret:
+      name: keycloak-db-secret
+      key: username
+    passwordSecret:
+      name: keycloak-db-secret
+      key: password
+  features:
+    enabled:
+      - scripts
+      - multi-site
+  additionalOptions:
+    - name: log-console-output
+      value: json
+    - name: event-metrics-user-tags
+      value: "realm,clientId"
+    - name: spi-events-listener--mediterranean-event-logger--bootstrap-servers
+      value: "kafka.mediterranean.svc:9092"
+    - name: cache-remote-host
+      value: "infinispan.mediterranean.svc"
+    - name: cache-remote-port
+      value: "11222"
+    - name: cache-remote-username
+      secret:
+        name: remote-store-secret
+        key: username
+    - name: cache-remote-password
+      secret:
+        name: remote-store-secret
+        key: password
+    - name: db-pool-min-size
+      value: "30"
+    - name: db-pool-initial-size
+      value: "30"
+    - name: db-pool-max-size
+      value: "30"
+    - name: shutdown-delay
+      value: "15"
+    - name: shutdown-timeout
+      value: "15"

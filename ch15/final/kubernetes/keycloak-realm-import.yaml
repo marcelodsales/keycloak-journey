@@ -1,0 +1,21 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: KeycloakRealmImport
+metadata:
+  name: finance-realm-import
+  namespace: mediterranean-prod
+spec:
+  keycloakCRName: mediterranean-kc
+  placeholders:
+    LDAP_BIND_PASSWORD:
+      secret:
+        name: ldap-credentials
+        key: bind-password
+    FAPI_CLIENT_SECRET:
+      secret:
+        name: finance-client-secrets
+        key: med-finance
+  realm:
+    realm: mediterranean-finance
+    enabled: true
+    sslRequired: "all"
+    # ... full realm representation

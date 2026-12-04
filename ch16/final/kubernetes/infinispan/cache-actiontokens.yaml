@@ -1,0 +1,29 @@
+apiVersion: infinispan.org/v2beta1
+kind: Cache
+metadata:
+  name: actiontokens
+  namespace: mediterranean
+spec:
+  clusterName: infinispan
+  name: actionTokens
+  template: |-
+    distributedCache:
+      mode: "SYNC"
+      owners: "2"
+      remoteTimeout: "5000"
+      statistics: "true"
+      encoding:
+        media-type: "application/x-protostream"
+      locking:
+        acquireTimeout: "4000"
+      transaction:
+        mode: "NON_DURABLE_XA"
+        locking: "PESSIMISTIC"
+      stateTransfer:
+        chunkSize: "16"
+      backups:
+        site-b:
+          backup:
+            strategy: "SYNC"
+            timeout: "4500"
+            failurePolicy: "FAIL"

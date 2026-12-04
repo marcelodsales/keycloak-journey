@@ -1,0 +1,13 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: mediterranean-kc
+  namespace: mediterranean
+spec:
+  resources:
+    requests:
+      cpu: "1.5"
+      memory: "1250M"
+    limits:
+      cpu: "4"
+      memory: "1360M"
