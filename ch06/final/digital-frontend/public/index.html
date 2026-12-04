@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mediterranean Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+      :root {
+        --med-terracotta: #C45C3C;
+        --med-olive: #6B7F4E;
+        --med-gold: #D4A843;
+        --med-sand: #F5EDE0;
+        --med-dark: #2C1810;
+      }
+      body { background-color: #f8f6f3; }
+      .navbar-med { background-color: var(--med-dark); }
+      .navbar-med .navbar-brand { font-weight: 700; letter-spacing: 1px; font-size: 1.3rem; }
+      .navbar-med .nav-search { max-width: 480px; flex: 1; }
+      .navbar-med .nav-search input {
+        border: 2px solid var(--med-gold);
+        border-right: none;
+        border-radius: 4px 0 0 4px;
+      }
+      .navbar-med .nav-search .btn-search {
+        background-color: var(--med-gold);
+        border: 2px solid var(--med-gold);
+        border-radius: 0 4px 4px 0;
+        color: var(--med-dark);
+      }
+      .category-bar { background-color: var(--med-terracotta); }
+      .category-bar a { color: #fff; text-decoration: none; font-size: 0.9rem; padding: 8px 16px; display: inline-block; }
+      .category-bar a:hover { background-color: rgba(255,255,255,0.15); }
+      .hero-banner {
+        background: linear-gradient(135deg, var(--med-terracotta) 0%, #A0462C 40%, var(--med-gold) 100%);
+        color: #fff;
+        padding: 20px 0;
+      }
+      .hero-banner h1 { font-weight: 700; font-size: 1.5rem; }
+      .hero-banner .btn-shop {
+        background-color: var(--med-sand);
+        color: var(--med-dark);
+        font-weight: 600;
+        border: none;
+        padding: 10px 28px;
+      }
+      .product-card {
+        border: 1px solid #e8e4de;
+        border-radius: 6px;
+        background: #fff;
+        transition: box-shadow 0.2s;
+        height: 100%;
+      }
+      .product-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+      .product-img-placeholder {
+        height: 70px;
+        border-radius: 6px 6px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: rgba(0,0,0,0.2);
+      }
+      .product-card .card-body { padding: 10px; }
+      .product-card .product-name { font-weight: 600; font-size: 0.85rem; min-height: 1.8em; }
+      .product-card .product-price { font-size: 1.05rem; font-weight: 700; color: var(--med-terracotta); }
+      .section-title { font-size: 1.1rem; font-weight: 700; color: var(--med-dark); }
+      @media (min-width: 992px) { .col-lg-5th { flex: 0 0 20%; max-width: 20%; } }
+      .admin-panel { background: #fff; border: 1px solid #e0d6cc; border-radius: 8px; }
+      .admin-panel .panel-header {
+        background-color: #dc354520;
+        border-bottom: 2px solid #dc3545;
+        padding: 12px 20px;
+        border-radius: 8px 8px 0 0;
+      }
+      .pricing-panel { background: #fff; border: 1px solid #e0d6cc; border-radius: 8px; }
+      .pricing-panel .panel-header {
+        background-color: #ffc10720;
+        border-bottom: 2px solid var(--med-gold);
+        padding: 12px 20px;
+        border-radius: 8px 8px 0 0;
+      }
+      .orders-panel { background: #fff; border: 1px solid #e0d6cc; border-radius: 8px; }
+      .orders-panel .panel-header {
+        background-color: #0d6efd10;
+        border-bottom: 2px solid #0d6efd;
+        padding: 12px 20px;
+        border-radius: 8px 8px 0 0;
+      }
+      .stat-card { text-align: center; padding: 10px 8px; }
+      .stat-card .stat-value { font-size: 1.3rem; font-weight: 700; }
+      .stat-card .stat-label { font-size: 0.8rem; color: #6c757d; }
+      .footer-med { background-color: var(--med-dark); color: #a09080; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand navbar-dark navbar-med">
+      <div class="container">
+        <span class="navbar-brand">Mediterranean Digital</span>
+        <div class="nav-search d-flex mx-3">
+          <input class="form-control form-control-sm" type="search" placeholder="Search products...">
+          <button class="btn btn-sm btn-search" type="button"><i class="bi bi-search"></i></button>
+        </div>
+        <div class="navbar-nav align-items-center gap-3">
+          <span id="greeting" class="navbar-text small">Not logged in</span>
+          <button id="loginBtn" class="btn btn-outline-light btn-sm" type="button">Sign In</button>
+          <button id="logoutBtn" class="btn btn-outline-light btn-sm" type="button" style="display:none">Sign Out</button>
+          <span class="navbar-text position-relative">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem">0</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="category-bar">
+      <div class="container">
+        <a href="#">Food &amp; Pantry</a>
+        <a href="#">Home &amp; Decor</a>
+        <a href="#">Personal Care</a>
+        <a href="#">Kitchen</a>
+        <a href="#">Gifts</a>
+      </div>
+    </div>
+
+    <div class="hero-banner">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <p class="mb-0 text-uppercase small" style="letter-spacing:2px; opacity:0.8">Curated collection</p>
+            <h1 class="mb-1">Artisan goods from the Mediterranean coast</h1>
+            <p class="mb-2 small" style="opacity:0.9">Olive oils, ceramics, soaps and pantry essentials handcrafted by local producers.</p>
+            <button class="btn btn-shop btn-sm" type="button">Shop Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container my-2">
+
+      <div id="pricingSection" class="pricing-panel mb-4" style="display:none">
+        <div class="panel-header d-flex align-items-center">
+          <i class="bi bi-graph-up-arrow me-2"></i>
+          <span class="fw-bold">Pricing Dashboard</span>
+        </div>
+        <div class="p-3">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value text-success">$12,450</div>
+                <div class="stat-label">Revenue (MTD)</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value">$15.49</div>
+                <div class="stat-label">Avg Price</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value text-warning">3</div>
+                <div class="stat-label">Items Below Margin</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value text-primary">Olive Oil</div>
+                <div class="stat-label">Best Seller</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Our Products</h2>
+        <button id="loadProducts" class="btn btn-sm" style="background-color: var(--med-terracotta); color: #fff;" type="button">
+          <i class="bi bi-arrow-clockwise me-1"></i>Load Catalog
+        </button>
+      </div>
+
+      <div id="product-table"></div>
+      <p id="empty-state" class="text-center text-muted py-5">
+        <i class="bi bi-box-seam fs-1 d-block mb-2"></i>
+        Sign in and load the catalog to browse products.
+      </p>
+
+      <div id="ordersSection" class="orders-panel mb-4" style="display:none">
+        <div class="panel-header d-flex align-items-center">
+          <i class="bi bi-box-seam me-2"></i>
+          <span class="fw-bold">Recent Orders</span>
+        </div>
+        <div class="p-3">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="fw-semibold">ORD-1001</td><td>Elena Papadopoulos</td><td>3</td><td><span class="badge bg-success">Delivered</span></td><td>2026-11-20</td></tr>
+              <tr><td class="fw-semibold">ORD-1002</td><td>Lars Johansson</td><td>1</td><td><span class="badge bg-primary">Shipped</span></td><td>2026-11-22</td></tr>
+              <tr><td class="fw-semibold">ORD-1003</td><td>Chiara Moretti</td><td>5</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>2026-11-24</td></tr>
+              <tr><td class="fw-semibold">ORD-1004</td><td>Willem De Vries</td><td>2</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>2026-11-24</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminSection" class="admin-panel mb-4" style="display:none">
+        <div class="panel-header d-flex align-items-center">
+          <i class="bi bi-shield-lock me-2"></i>
+          <span class="fw-bold">Administration</span>
+        </div>
+        <div class="p-3">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value">142</div>
+                <div class="stat-label">Total Users</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value text-success">23</div>
+                <div class="stat-label">Active Sessions</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Products</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Orders</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="footer-med py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h6 class="text-white mb-2">Mediterranean Digital</h6>
+            <p class="mb-0">Artisan goods from local producers across the Mediterranean region.</p>
+          </div>
+          <div class="col-md-2">
+            <h6 class="text-white mb-2">Shop</h6>
+            <div>Food &amp; Pantry</div>
+            <div>Home &amp; Decor</div>
+            <div>Personal Care</div>
+          </div>
+          <div class="col-md-2">
+            <h6 class="text-white mb-2">Company</h6>
+            <div>About Us</div>
+            <div>Contact</div>
+            <div>Careers</div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <h6 class="text-white mb-2">Customer Service</h6>
+            <div>Shipping &amp; Returns</div>
+            <div>FAQ</div>
+            <div>support@mediterranean.com</div>
+          </div>
+        </div>
+        <hr style="border-color: #4a3828">
+        <p class="text-center mb-0">Mediterranean Holdings. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

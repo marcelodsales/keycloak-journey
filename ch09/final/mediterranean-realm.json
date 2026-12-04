@@ -409,12 +409,7 @@
       "groups": [
         "/mediterranean/finance/analysts",
         "/finance-team"
-      ],
-      "attributes": {
-        "department": [
-          "Finance"
-        ]
-      }
+      ]
     },
     {
       "username": "service-account-digital-backend",
@@ -430,30 +425,6 @@
         ]
       },
       "groups": []
-    },
-    {
-      "username": "lucas",
-      "enabled": true,
-      "emailVerified": true,
-      "firstName": "Lucas",
-      "lastName": "Test",
-      "email": "lucas@mediterranean.com",
-      "attributes": {
-        "department": [
-          "Corporate"
-        ]
-      },
-      "credentials": [
-        {
-          "type": "password",
-          "value": "password123",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "default-roles-mediterranean",
-        "employee"
-      ]
     }
   ],
   "clients": [
@@ -632,86 +603,6 @@
         "phone",
         "offline_access",
         "microprofile-jwt"
-      ],
-      "authorizationServicesEnabled": true,
-      "authorizationSettings": {
-        "policyEnforcementMode": "ENFORCING",
-        "decisionStrategy": "UNANIMOUS",
-        "resources": [
-          {
-            "name": "compensation-accrual",
-            "displayName": "Compensation Accrual Report",
-            "type": "urn:med-finance:report",
-            "uris": [
-              "/api/reports/compensation-accrual"
-            ],
-            "scopes": [
-              {
-                "name": "view"
-              }
-            ],
-            "attributes": {
-              "department": [
-                "Corporate"
-              ]
-            }
-          }
-        ],
-        "scopes": [
-          {
-            "name": "view"
-          }
-        ],
-        "policies": [
-          {
-            "name": "require-employee",
-            "type": "role",
-            "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
-            "config": {
-              "roles": "[{\"id\":\"employee\"}]"
-            }
-          },
-          {
-            "name": "business-hours-only",
-            "type": "time",
-            "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
-            "config": {
-              "hour": "9",
-              "hourEnd": "17"
-            }
-          },
-          {
-            "name": "view-compensation-accrual",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
-            "config": {
-              "resources": "[\"compensation-accrual\"]",
-              "scopes": "[\"view\"]",
-              "applyPolicies": "[\"require-employee\",\"business-hours-only\"]"
-            }
-          }
-        ]
-      },
-      "protocolMappers": [
-        {
-          "name": "department",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usermodel-attribute-mapper",
-          "consentRequired": false,
-          "config": {
-            "user.attribute": "department",
-            "claim.name": "department",
-            "jsonType.label": "String",
-            "id.token.claim": "true",
-            "access.token.claim": "true",
-            "introspection.token.claim": "true",
-            "lightweight.claim": "false",
-            "userinfo.token.claim": "true"
-          }
-        }
       ]
     },
     {
@@ -751,43 +642,6 @@
             "attribute.nameformat": "Basic"
           }
         }
-      ]
-    },
-    {
-      "clientId": "med-corporate",
-      "name": "Mediterranean Corporate",
-      "enabled": true,
-      "publicClient": false,
-      "clientAuthenticatorType": "client-secret",
-      "secret": "med-corporate-secret",
-      "standardFlowEnabled": true,
-      "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": false,
-      "protocol": "openid-connect",
-      "redirectUris": [
-        "https://corporate.apps.mediterranean.internal/*"
-      ],
-      "webOrigins": [
-        "https://corporate.apps.mediterranean.internal"
-      ],
-      "rootUrl": "",
-      "baseUrl": "",
-      "adminUrl": "",
-      "fullScopeAllowed": true,
-      "defaultClientScopes": [
-        "web-origins",
-        "acr",
-        "profile",
-        "roles",
-        "basic",
-        "email"
-      ],
-      "optionalClientScopes": [
-        "address",
-        "phone",
-        "offline_access",
-        "microprofile-jwt"
       ]
     }
   ],

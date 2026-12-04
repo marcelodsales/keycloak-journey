@@ -497,8 +497,7 @@
       "clientId": "digital-frontend",
       "name": "Digital Frontend",
       "enabled": true,
-      "publicClient": false,
-      "secret": "digital-frontend-secret",
+      "publicClient": true,
       "clientAuthenticatorType": "client-secret",
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
@@ -506,8 +505,7 @@
       "serviceAccountsEnabled": false,
       "protocol": "openid-connect",
       "attributes": {
-        "pkce.code.challenge.method": "S256",
-        "standard.token.exchange.enabled": "true"
+        "pkce.code.challenge.method": "S256"
       },
       "redirectUris": [
         "http://localhost:3000/*"
@@ -531,8 +529,7 @@
         "address",
         "phone",
         "offline_access",
-        "microprofile-jwt",
-        "finance-audience"
+        "microprofile-jwt"
       ],
       "protocolMappers": [
         {
@@ -602,29 +599,25 @@
       "name": "Mediterranean Finance",
       "enabled": true,
       "publicClient": false,
-      "clientAuthenticatorType": "client-secret-jwt",
+      "clientAuthenticatorType": "client-secret",
       "secret": "med-finance-secret",
-      "consentRequired": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "protocol": "openid-connect",
       "redirectUris": [
-        "https://finance.mediterranean.com/transfers",
-        "https://finance.mediterranean.com/reconciliation",
-        "https://finance.mediterranean.com/callback"
+        "http://localhost:5001/auth"
       ],
       "webOrigins": [
-        "https://finance.mediterranean.com"
+        "http://localhost:5001"
       ],
       "rootUrl": "",
       "baseUrl": "",
       "adminUrl": "",
-      "fullScopeAllowed": false,
+      "fullScopeAllowed": true,
       "attributes": {
-        "post.logout.redirect.uris": "https://finance.mediterranean.com/*",
-        "pkce.code.challenge.method": "S256"
+        "post.logout.redirect.uris": "http://localhost:5001/*"
       },
       "defaultClientScopes": [
         "web-origins",
@@ -632,8 +625,7 @@
         "profile",
         "roles",
         "basic",
-        "email",
-        "fapi"
+        "email"
       ],
       "optionalClientScopes": [
         "address",
@@ -1291,54 +1283,5 @@
   ],
   "eventsEnabled": true,
   "adminEventsEnabled": true,
-  "adminEventsDetailsEnabled": true,
-  "clientScopes": [
-    {
-      "name": "finance-audience",
-      "description": "Audience mapper for med-finance",
-      "protocol": "openid-connect",
-      "protocolMappers": [
-        {
-          "name": "med-finance-audience",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-audience-mapper",
-          "consentRequired": false,
-          "config": {
-            "included.client.audience": "med-finance",
-            "id.token.claim": "false",
-            "lightweight.claim": "false",
-            "access.token.claim": "true",
-            "introspection.token.claim": "true"
-          }
-        }
-      ]
-    },
-    {
-      "name": "fapi",
-      "description": "Marker scope for FAPI 1.0 Baseline client policy",
-      "protocol": "openid-connect"
-    }
-  ],
-  "clientProfiles": {
-    "profiles": []
-  },
-  "clientPolicies": {
-    "policies": [
-      {
-        "name": "fapi-finance",
-        "description": "Enforce FAPI 1.0 Baseline on financial clients",
-        "enabled": true,
-        "conditions": [
-          {
-            "condition": "client-scopes",
-            "configuration": {
-              "type": "Default",
-              "scopes": ["fapi"]
-            }
-          }
-        ],
-        "profiles": ["fapi-1-baseline"]
-      }
-    ]
-  }
+  "adminEventsDetailsEnabled": true
 }

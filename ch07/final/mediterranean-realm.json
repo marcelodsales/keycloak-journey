@@ -13,8 +13,6 @@
   "verifyEmail": false,
   "internationalizationEnabled": false,
   "defaultSignatureAlgorithm": "RS256",
-  "loginTheme": "mediterranean",
-  "emailTheme": "mediterranean",
   "roles": {
     "realm": [
       {

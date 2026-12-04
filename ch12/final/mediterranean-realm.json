@@ -15,15 +15,6 @@
   "defaultSignatureAlgorithm": "RS256",
   "loginTheme": "mediterranean",
   "emailTheme": "mediterranean",
-  "eventsEnabled": true,
-  "eventsExpiration": 7776000,
-  "eventsListeners": [
-    "jboss-logging",
-    "mediterranean-event-logger"
-  ],
-  "enabledEventTypes": [],
-  "adminEventsEnabled": true,
-  "adminEventsDetailsEnabled": true,
   "roles": {
     "realm": [
       {
