@@ -53,7 +53,7 @@ app.MapGet("/login", () =>
 app.MapGet("/logout", async (HttpContext ctx) =>
 {
     await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    ctx.Response.Redirect("/");
+    await ctx.SignOutAsync(OpenIdConnectDefaults.AuthenticationScheme);
 });
 
 app.MapGet("/dashboard", (HttpContext ctx) =>

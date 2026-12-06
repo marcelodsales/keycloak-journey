@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "Mediterranean Holdings - Ch06",
+    "description": "Chapter 6: Authorization with Roles, Groups, Scopes and Service Accounts.\n\nCovers all subsidiaries: Digital (Quarkus), Finance (Flask), Health (.NET), Logistics (Spring Boot SAML).\n\nSelect an environment per subsidiary before running requests. Use the User Tokens folder to obtain tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{bearer_token}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "bearer_token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "User Tokens",
+      "description": "Obtain access tokens for specific users. Daniel and Ana use either Authorization Code (browser) or Direct Access Grants (password grant) via med-digital-frontend. Camila uses Authorization Code flow only, via med-finance. Sofia tests via browser only (SAML app, no REST API). Each request saves the token in the bearer_token variable for use by all other requests.",
+      "item": [
+        {
+          "name": "Get Token - Authorization Code (browser)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": { "exec": [""] }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var authHeader = pm.request.headers.get('Authorization');",
+                  "if (authHeader && authHeader.startsWith('Bearer ')) {",
+                  "  var token = authHeader.replace('Bearer ', '');",
+                  "  pm.collectionVariables.set('bearer_token', token);",
+                  "  pm.test('Token saved to bearer_token', function() {",
+                  "    pm.expect(token).to.be.a('string');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                { "key": "grant_type", "value": "authorization_code_with_pkce", "type": "string" },
+                { "key": "authUrl", "value": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/auth", "type": "string" },
+                { "key": "accessTokenUrl", "value": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token", "type": "string" },
+                { "key": "clientId", "value": "{{client_id}}", "type": "string" },
+                { "key": "clientSecret", "value": "{{client_secret}}", "type": "string" },
+                { "key": "scope", "value": "openid profile email", "type": "string" },
+                { "key": "useBrowser", "value": true, "type": "boolean" },
+                { "key": "challengeAlgorithm", "value": "S256", "type": "string" },
+                { "key": "tokenName", "value": "Keycloak Token", "type": "string" },
+                { "key": "addTokenTo", "value": "header", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/userinfo",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "userinfo"]
+            },
+            "description": "Obtain a token using Authorization Code flow with PKCE. Steps: 1) Click Authorization tab. 2) Click 'Get New Access Token'. 3) Login in the browser. 4) Click 'Use Token'. 5) Click 'Send'. The token is saved automatically for all other requests."
+          }
+        },
+        {
+          "name": "Get Token - daniel (Direct Access Grants)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var json = pm.response.json();",
+            "pm.collectionVariables.set('bearer_token', json.access_token);",
+            "pm.test('Token obtained for daniel', function() { pm.expect(json.access_token).to.be.a('string'); });"
+          ]}}],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "grant_type", "value": "password", "type": "text" },
+              { "key": "client_id", "value": "{{client_id}}", "type": "text" },
+              { "key": "username", "value": "daniel", "type": "text" },
+              { "key": "password", "value": "password123", "type": "text" },
+              { "key": "scope", "value": "openid", "type": "text" }
+            ]},
+            "url": { "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token", "host": ["{{keycloak_url}}"], "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"] },
+            "description": "Get token for daniel via med-digital-frontend. Roles: catalog-manager, pricing-analyst."
+          }
+        },
+        {
+          "name": "Get Token - ana (Direct Access Grants)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var json = pm.response.json();",
+            "pm.collectionVariables.set('bearer_token', json.access_token);",
+            "pm.test('Token obtained for ana', function() { pm.expect(json.access_token).to.be.a('string'); });"
+          ]}}],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "grant_type", "value": "password", "type": "text" },
+              { "key": "client_id", "value": "{{client_id}}", "type": "text" },
+              { "key": "username", "value": "ana", "type": "text" },
+              { "key": "password", "value": "password123", "type": "text" },
+              { "key": "scope", "value": "openid", "type": "text" }
+            ]},
+            "url": { "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token", "host": ["{{keycloak_url}}"], "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"] },
+            "description": "Get token for ana via med-digital-frontend. No specific roles initially."
+          }
+        },
+        {
+          "name": "Get Token - camila (Authorization Code)",
+          "event": [
+            { "listen": "prerequest", "script": { "exec": [""] } },
+            { "listen": "test", "script": { "exec": [
+              "var authHeader = pm.request.headers.get('Authorization');",
+              "if (authHeader && authHeader.startsWith('Bearer ')) {",
+              "  var token = authHeader.replace('Bearer ', '');",
+              "  pm.collectionVariables.set('bearer_token', token);",
+              "  pm.test('Token saved to bearer_token', function() {",
+              "    pm.expect(token).to.be.a('string');",
+              "  });",
+              "}"
+            ]}}
+          ],
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                { "key": "grant_type", "value": "authorization_code_with_pkce", "type": "string" },
+                { "key": "authUrl", "value": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/auth", "type": "string" },
+                { "key": "accessTokenUrl", "value": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token", "type": "string" },
+                { "key": "clientId", "value": "{{client_id}}", "type": "string" },
+                { "key": "scope", "value": "openid profile email finance:reports:read", "type": "string" },
+                { "key": "useBrowser", "value": true, "type": "boolean" },
+                { "key": "challengeAlgorithm", "value": "S256", "type": "string" },
+                { "key": "tokenName", "value": "Keycloak Token", "type": "string" },
+                { "key": "addTokenTo", "value": "header", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/userinfo",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "userinfo"]
+            },
+            "description": "Obtain a token for camila using Authorization Code flow with PKCE via med-finance. Steps: 1) Click Authorization tab. 2) Click 'Get New Access Token'. 3) Login as camila in the browser. 4) Click 'Use Token'. 5) Click 'Send'. The token is saved automatically for all other requests."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mediterranean Digital",
+      "description": "Endpoints of the Digital e-commerce backend (Quarkus, port 8081).",
+      "item": [
+        {
+          "name": "GET Products",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{digital_backend_url}}/products", "host": ["{{digital_backend_url}}"], "path": ["products"] },
+            "description": "List all products. Requires any authenticated user."
+          }
+        },
+        {
+          "name": "PUT Product (catalog-manager)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 1,\n  \"name\": \"Olive Oil Extra Virgin\",\n  \"category\": \"Food\",\n  \"price\": 13.50\n}" },
+            "url": { "raw": "{{digital_backend_url}}/products/1", "host": ["{{digital_backend_url}}"], "path": ["products", "1"] },
+            "description": "Update a product. Requires role 'catalog-manager'. Returns 200 with the role, 403 without it."
+          }
+        },
+        {
+          "name": "PUT Product Price (pricing-analyst)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 14.99\n}" },
+            "url": { "raw": "{{digital_backend_url}}/products/1/price", "host": ["{{digital_backend_url}}"], "path": ["products", "1", "price"] },
+            "description": "Update product price. Requires role 'pricing-analyst'."
+          }
+        },
+        {
+          "name": "GET Orders (order-processor)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{digital_backend_url}}/orders", "host": ["{{digital_backend_url}}"], "path": ["orders"] },
+            "description": "List recent orders. Requires role 'order-processor'."
+          }
+        },
+        {
+          "name": "PUT Order Status (order-processor)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Shipped\"\n}" },
+            "url": { "raw": "{{digital_backend_url}}/orders/1001/status", "host": ["{{digital_backend_url}}"], "path": ["orders", "1001", "status"] },
+            "description": "Update order status. Requires role 'order-processor'."
+          }
+        },
+        {
+          "name": "GET Admin Stats (admin)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{digital_backend_url}}/admin/stats", "host": ["{{digital_backend_url}}"], "path": ["admin", "stats"] },
+            "description": "System statistics. Requires role 'admin'."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mediterranean Finance",
+      "description": "Endpoints of the Finance backend (Flask, port 5001). Get a token for camila first.",
+      "item": [
+        {
+          "name": "GET Reports (finance:reports:read)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{finance_backend_url}}/reports", "host": ["{{finance_backend_url}}"], "path": ["reports"] },
+            "description": "Access financial reports. Requires scope 'finance:reports:read' and role 'report-viewer'."
+          }
+        },
+        {
+          "name": "GET Transactions (finance:transactions:read)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{finance_backend_url}}/transactions", "host": ["{{finance_backend_url}}"], "path": ["transactions"] },
+            "description": "Access financial transactions. Requires scope 'finance:transactions:read'. Should return 403 if scope was not requested."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Token Inspection",
+      "description": "Inspect tokens. UserInfo uses the bearer token. Token Introspection requires a confidential client. Set backend_client_secret in your environment.",
+      "item": [
+        {
+          "name": "UserInfo Endpoint",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{bearer_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/userinfo", "host": ["{{keycloak_url}}"], "path": ["realms", "{{realm}}", "protocol", "openid-connect", "userinfo"] },
+            "description": "Get user info using the current bearer token."
+          }
+        },
+        {
+          "name": "Token Introspection",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "token", "value": "{{bearer_token}}", "type": "text" },
+              { "key": "client_id", "value": "med-digital-backend", "type": "text" },
+              { "key": "client_secret", "value": "{{backend_client_secret}}", "type": "text" }
+            ]},
+            "url": { "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token/introspect", "host": ["{{keycloak_url}}"], "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token", "introspect"] },
+            "description": "Introspect the current bearer token. Requires backend_client_secret in environment."
+          }
+        }
+      ]
+    }
+  ]
+}

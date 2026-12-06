@@ -39,9 +39,18 @@ builder.Services.AddAuthentication(options =>
 });
 
 builder.Services.AddTransient<IClaimsTransformation, KeycloakClaimsTransformation>();
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("clinical-staff", policy =>
+        policy.RequireAssertion(ctx =>
+            ctx.User.HasClaim("groups", "/mediterranean/health/doctors") ||
+            ctx.User.HasClaim("groups", "/mediterranean/health/nurses")))
+    .AddPolicy("doctors", policy =>
+        policy.RequireClaim("groups", "/mediterranean/health/doctors"))
+    .AddPolicy("admin-staff", policy =>
+        policy.RequireClaim("groups", "/mediterranean/health/admin-staff"));
 
 var app = builder.Build();
+
 
 app.UseStaticFiles();
 app.UseAuthentication();
@@ -55,7 +64,7 @@ app.MapGet("/login", () =>
 app.MapGet("/logout", async (HttpContext ctx) =>
 {
     await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    ctx.Response.Redirect("/");
+    await ctx.SignOutAsync(OpenIdConnectDefaults.AuthenticationScheme);
 });
 
 app.MapGet("/dashboard", (HttpContext ctx) =>
@@ -72,7 +81,7 @@ app.MapGet("/appointments", (HttpContext ctx) =>
         new { Id = "APT-002", Patient = "Marco Ferretti", Time = "10:30", Status = "Pending" },
         new { Id = "APT-003", Patient = "Isabelle Dumont", Time = "14:00", Status = "Confirmed" }
     }});
-}).RequireAuthorization(policy => policy.RequireRole("nurse", "doctor"));
+}).RequireAuthorization("clinical-staff");
 
 app.MapGet("/medical-records", (HttpContext ctx) =>
 {
@@ -81,7 +90,7 @@ app.MapGet("/medical-records", (HttpContext ctx) =>
         new { Id = "MR-2024-001", Patient = "Elena Rossi", Type = "Lab Results", Date = "2024-11-15" },
         new { Id = "MR-2024-002", Patient = "Marco Ferretti", Type = "Imaging", Date = "2024-11-18" }
     }});
-}).RequireAuthorization(policy => policy.RequireRole("doctor"));
+}).RequireAuthorization("doctors");
 
 app.MapGet("/staff-schedules", (HttpContext ctx) =>
 {
@@ -90,6 +99,6 @@ app.MapGet("/staff-schedules", (HttpContext ctx) =>
         new { Name = "Dr. Moreau", Shift = "Morning", Department = "Cardiology" },
         new { Name = "Nurse Ferrara", Shift = "Night", Department = "Emergency" }
     }});
-}).RequireAuthorization(policy => policy.RequireRole("clinic-admin"));
+}).RequireAuthorization("admin-staff");
 
 app.Run();
