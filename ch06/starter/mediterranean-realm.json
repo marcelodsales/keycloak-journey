@@ -66,6 +66,7 @@
       "directAccessGrantsEnabled": false,
       "protocol": "openid-connect",
       "redirectUris": [ "http://localhost:3000/*" ],
+      "postLogoutRedirectUris": [ "http://localhost:3000/*" ],
       "webOrigins": [ "http://localhost:3000" ],
       "fullScopeAllowed": true,
       "attributes": {
@@ -106,6 +107,7 @@
       "directAccessGrantsEnabled": false,
       "protocol": "openid-connect",
       "redirectUris": [ "http://localhost:5001/auth" ],
+      "postLogoutRedirectUris": [ "http://localhost:5001/*" ],
       "webOrigins": [ "http://localhost:5001" ]
     },
     {

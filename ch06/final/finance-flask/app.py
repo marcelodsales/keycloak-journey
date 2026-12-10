@@ -2,9 +2,43 @@ import os
 import json
 import base64
 from functools import wraps
-from flask import Flask, abort, redirect, session, url_for, render_template
+from flask import Flask, abort, jsonify, redirect, request, session, url_for, render_template
 from authlib.integrations.flask_client import OAuth
 from werkzeug.middleware.proxy_fix import ProxyFix
+
+
+def decode_token_payload(token_string):
+    payload = token_string.split('.')[1]
+    padding = 4 - len(payload) % 4
+    payload += '=' * padding
+    return json.loads(base64.urlsafe_b64decode(payload))
+
+
+def get_scopes_from_request():
+    auth_header = request.headers.get('Authorization', '')
+    if auth_header.startswith('Bearer '):
+        token = auth_header.split(' ', 1)[1]
+        try:
+            claims = decode_token_payload(token)
+            return claims.get('scope', '').split()
+        except (IndexError, Exception):
+            return []
+    return session.get('scopes', [])
+
+
+def require_scope(scope_name):
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            auth_header = request.headers.get('Authorization', '')
+            if auth_header.startswith('Bearer '):
+                scopes = get_scopes_from_request()
+                if scope_name not in scopes:
+                    abort(403)
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
+
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
@@ -22,26 +56,8 @@ oauth.register(
     client_id=client_id,
     client_secret=client_secret,
     server_metadata_url=f"{keycloak_url}/realms/{keycloak_realm}/.well-known/openid-configuration",
-    client_kwargs={"scope": "openid profile email"},
+    client_kwargs={"scope": "openid profile email", "verify": False},
 )
-
-
-def decode_token_payload(token_string):
-    payload = token_string.split('.')[1]
-    padding = 4 - len(payload) % 4
-    payload += '=' * padding
-    return json.loads(base64.urlsafe_b64decode(payload))
-
-
-def require_scope(scope_name):
-    def decorator(f):
-        @wraps(f)
-        def wrapper(*args, **kwargs):
-            if scope_name not in session.get('scopes', []):
-                abort(403)
-            return f(*args, **kwargs)
-        return wrapper
-    return decorator
 
 
 @app.route("/")
@@ -53,10 +69,7 @@ def index():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     redirect_uri = url_for("auth", _external=True)
-    return oauth.keycloak.authorize_redirect(
-        redirect_uri,
-        scope='openid finance:reports:read'
-    )
+    return oauth.keycloak.authorize_redirect(redirect_uri)
 
 
 @app.route("/auth")
@@ -70,31 +83,19 @@ def auth():
 
 
 @app.route("/reports")
-@require_scope('finance:reports:read')
+@require_scope("finance:reports:read")
 def reports():
-    user = session.get("user")
-    if not user:
-        return redirect(url_for("login"))
     data = [
         {"id": "FIN-2024-001", "description": "Q4 Revenue Summary", "status": "Final"},
         {"id": "FIN-2024-002", "description": "Annual Tax Filing", "status": "Draft"},
         {"id": "FIN-2024-003", "description": "Budget Forecast 2025", "status": "Under Review"},
     ]
-    return render_template("reports.html", user=user, reports=data)
-
-
-@app.route("/transactions")
-@require_scope('finance:transactions:read')
-def transactions():
+    if request.headers.get("Authorization", "").startswith("Bearer "):
+        return jsonify({"reports": data})
     user = session.get("user")
     if not user:
         return redirect(url_for("login"))
-    data = [
-        {"id": "TXN-2024-001", "description": "Wire Transfer - Supplier Payment", "amount": "€12,500.00", "status": "Completed"},
-        {"id": "TXN-2024-002", "description": "Invoice Settlement - Logistics", "amount": "€8,750.00", "status": "Pending"},
-        {"id": "TXN-2024-003", "description": "Payroll Processing - December", "amount": "€45,200.00", "status": "Scheduled"},
-    ]
-    return render_template("transactions.html", user=user, transactions=data)
+    return render_template("reports.html", user=user, reports=data)
 
 
 @app.route("/logout", methods=["POST"])

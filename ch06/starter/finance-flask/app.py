@@ -19,7 +19,7 @@ oauth.register(
     client_id=client_id,
     client_secret=client_secret,
     server_metadata_url=f"{keycloak_url}/realms/{keycloak_realm}/.well-known/openid-configuration",
-    client_kwargs={"scope": "openid profile email"},
+    client_kwargs={"scope": "openid profile email", "verify": False},
 )
 
 

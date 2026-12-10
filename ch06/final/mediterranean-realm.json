@@ -10,134 +10,50 @@
   "editUsernameAllowed": false,
   "bruteForceProtected": false,
   "verifyEmail": false,
-  "accessTokenLifespan": 300,
-  "ssoSessionIdleTimeout": 1800,
-  "ssoSessionMaxLifespan": 36000,
-  "roles": {
-    "realm": [
-      { "name": "employee", "description": "Base role for all holding employees" },
-      {
-        "name": "manager",
-        "description": "Management role across the holding",
-        "composite": true,
-        "composites": { "realm": [ "employee" ] }
-      },
-      { "name": "admin", "description": "Administrative role across the holding" }
-    ],
-    "client": {
-      "med-digital-frontend": [
-        { "name": "catalog-editor", "description": "Can edit the product catalog" },
-        { "name": "price-manager", "description": "Can manage product prices" }
-      ],
-      "med-finance": [
-        { "name": "report-viewer", "description": "Can view financial reports" },
-        { "name": "report-editor", "description": "Can edit financial reports" }
-      ],
-      "med-logistics": [
-        { "name": "shipment-tracker", "description": "Can track shipments" },
-        { "name": "cost-analyst", "description": "Can view cost reports" }
-      ],
-      "med-health": [
-        { "name": "doctor", "description": "Medical doctor with access to medical records" },
-        { "name": "nurse", "description": "Nurse with access to appointments" },
-        { "name": "clinic-admin", "description": "Clinic administrator with access to staff schedules" }
-      ]
-    }
-  },
-  "groups": [
-    {
-      "name": "mediterranean",
-      "subGroups": [
-        {
-          "name": "digital",
-          "subGroups": [ { "name": "engineering" }, { "name": "operations" } ]
-        },
-        {
-          "name": "finance",
-          "subGroups": [ { "name": "analysts" }, { "name": "managers" } ]
-        },
-        {
-          "name": "logistics",
-          "subGroups": [ { "name": "warehouse" }, { "name": "partners" }, { "name": "managers" } ]
-        },
-        { "name": "corporate" },
-        {
-          "name": "health",
-          "subGroups": [ { "name": "doctors" }, { "name": "nurses" }, { "name": "admin" } ]
-        }
-      ]
-    }
-  ],
-  "defaultGroups": [ "/mediterranean" ],
   "users": [
     {
       "username": "daniel",
-      "enabled": true, "emailVerified": true,
-      "firstName": "Daniel", "lastName": "Test",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Daniel",
+      "lastName": "Test",
       "email": "daniel@mediterranean.com",
-      "credentials": [ { "type": "password", "value": "password123", "temporary": false } ],
-      "realmRoles": [ "default-roles-mediterranean", "employee" ],
-      "clientRoles": {
-        "med-digital-frontend": [ "catalog-editor", "price-manager" ],
-        "realm-management": [ "realm-admin" ]
-      },
-      "groups": [ "/mediterranean/digital/engineering" ]
+      "credentials": [
+        { "type": "password", "value": "password123", "temporary": false }
+      ]
     },
     {
       "username": "camila",
-      "enabled": true, "emailVerified": true,
-      "firstName": "Camila", "lastName": "Test",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Camila",
+      "lastName": "Test",
       "email": "camila@mediterranean.com",
-      "credentials": [ { "type": "password", "value": "password123", "temporary": false } ],
-      "realmRoles": [ "default-roles-mediterranean", "employee" ],
-      "clientRoles": {
-        "med-finance": [ "report-viewer", "report-editor" ],
-        "realm-management": [ "realm-admin" ]
-      },
-      "groups": [ "/mediterranean/finance/analysts" ]
+      "credentials": [
+        { "type": "password", "value": "password123", "temporary": false }
+      ]
     },
     {
       "username": "sofia",
-      "enabled": true, "emailVerified": true,
-      "firstName": "Sofia", "lastName": "Test",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sofia",
+      "lastName": "Test",
       "email": "sofia@mediterranean.com",
-      "credentials": [ { "type": "password", "value": "password123", "temporary": false } ],
-      "realmRoles": [ "default-roles-mediterranean", "employee" ],
-      "clientRoles": {
-        "med-logistics": [ "shipment-tracker" ],
-        "realm-management": [ "realm-admin" ]
-      },
-      "groups": [ "/mediterranean/logistics/warehouse" ]
+      "credentials": [
+        { "type": "password", "value": "password123", "temporary": false }
+      ]
     },
     {
       "username": "ana",
-      "enabled": true, "emailVerified": true,
-      "firstName": "Ana", "lastName": "Test",
-      "email": "ana@mediterranean.com",
-      "credentials": [ { "type": "password", "value": "password123", "temporary": false } ],
-      "realmRoles": [ "default-roles-mediterranean", "employee", "manager" ],
-      "clientRoles": { "med-finance": [ "report-viewer" ] },
-      "groups": [ "/mediterranean/digital/operations" ]
-    },
-    {
-      "username": "sara",
-      "enabled": true, "emailVerified": true,
-      "firstName": "Sara", "lastName": "Test",
-      "email": "sara@mediterranean.com",
-      "credentials": [ { "type": "password", "value": "password123", "temporary": false } ],
-      "realmRoles": [ "default-roles-mediterranean", "employee" ],
-      "clientRoles": {
-        "med-health": [ "doctor", "clinic-admin" ],
-        "realm-management": [ "realm-admin" ]
-      },
-      "groups": [ "/mediterranean/health/doctors" ]
-    },
-    {
-      "username": "service-account-med-digital-backend",
       "enabled": true,
-      "serviceAccountClientId": "med-digital-backend",
-      "realmRoles": [ "default-roles-mediterranean" ],
-      "clientRoles": { "med-finance": [ "report-viewer" ] }
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Test",
+      "email": "ana@mediterranean.com",
+      "credentials": [
+        { "type": "password", "value": "password123", "temporary": false }
+      ]
     }
   ],
   "clients": [
@@ -147,12 +63,15 @@
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
-      "directAccessGrantsEnabled": true,
+      "directAccessGrantsEnabled": false,
       "protocol": "openid-connect",
       "redirectUris": [ "http://localhost:3000/*" ],
+      "postLogoutRedirectUris": [ "http://localhost:3000/*" ],
       "webOrigins": [ "http://localhost:3000" ],
-      "fullScopeAllowed": false,
-      "attributes": { "pkce.code.challenge.method": "S256" },
+      "fullScopeAllowed": true,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
       "protocolMappers": [
         {
           "name": "audience-backend",
@@ -175,7 +94,7 @@
       "secret": "med-digital-backend-secret",
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": true,
+      "serviceAccountsEnabled": false,
       "protocol": "openid-connect"
     },
     {
@@ -188,6 +107,7 @@
       "directAccessGrantsEnabled": false,
       "protocol": "openid-connect",
       "redirectUris": [ "http://localhost:5001/auth" ],
+      "postLogoutRedirectUris": [ "http://localhost:5001/*" ],
       "webOrigins": [ "http://localhost:5001" ]
     },
     {
@@ -206,32 +126,7 @@
         "saml.server.signature": "true",
         "saml.client.signature": "false",
         "saml_assertion_consumer_url_post": "http://localhost:8082/login/saml2/sso/keycloak"
-      },
-      "protocolMappers": [
-        {
-          "name": "groups",
-          "protocol": "saml",
-          "protocolMapper": "saml-group-membership-mapper",
-          "config": {
-            "attribute.nameformat": "Basic",
-            "full.path": "true",
-            "attribute.name": "member-of",
-            "single": "true"
-          }
-        }
-      ]
-    },
-    {
-      "clientId": "med-health",
-      "name": "Mediterranean Health",
-      "enabled": true,
-      "publicClient": false,
-      "secret": "med-health-secret",
-      "standardFlowEnabled": true,
-      "directAccessGrantsEnabled": true,
-      "protocol": "openid-connect",
-      "redirectUris": [ "http://localhost:5002/*" ],
-      "webOrigins": [ "http://localhost:5002" ]
+      }
     }
   ]
 }
