@@ -23,6 +23,11 @@ oauth.register(
 )
 
 
+@app.errorhandler(403)
+def forbidden(e):
+    return render_template("403.html"), 403
+
+
 @app.route("/")
 def index():
     user = session.get("user")

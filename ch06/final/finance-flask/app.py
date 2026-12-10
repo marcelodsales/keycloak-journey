@@ -26,6 +26,18 @@ def get_scopes_from_request():
     return session.get('scopes', [])
 
 
+def get_roles_from_request():
+    auth_header = request.headers.get('Authorization', '')
+    if auth_header.startswith('Bearer '):
+        token = auth_header.split(' ', 1)[1]
+        try:
+            claims = decode_token_payload(token)
+            return claims.get('resource_access', {}).get('med-finance', {}).get('roles', [])
+        except (IndexError, Exception):
+            return []
+    return session.get('roles', [])
+
+
 def require_scope(scope_name):
     def decorator(f):
         @wraps(f)
@@ -34,6 +46,19 @@ def require_scope(scope_name):
             if auth_header.startswith('Bearer '):
                 scopes = get_scopes_from_request()
                 if scope_name not in scopes:
+                    abort(403)
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
+
+
+def require_role(role_name):
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            auth_header = request.headers.get('Authorization', '')
+            if not auth_header.startswith('Bearer '):
+                if role_name not in get_roles_from_request():
                     abort(403)
             return f(*args, **kwargs)
         return wrapper
@@ -60,6 +85,11 @@ oauth.register(
 )
 
 
+@app.errorhandler(403)
+def forbidden(e):
+    return render_template("403.html"), 403
+
+
 @app.route("/")
 def index():
     user = session.get("user")
@@ -79,11 +109,14 @@ def auth():
     session["user"] = token.get("userinfo")
     session["id_token"] = token.get("id_token")
     session["scopes"] = access_claims.get("scope", "").split()
+    client_roles = access_claims.get('resource_access', {}).get('med-finance', {}).get('roles', [])
+    session["roles"] = client_roles
     return redirect("/")
 
 
 @app.route("/reports")
 @require_scope("finance:reports:read")
+@require_role("report-viewer")
 def reports():
     data = [
         {"id": "FIN-2024-001", "description": "Q4 Revenue Summary", "status": "Final"},
@@ -103,6 +136,7 @@ def logout():
     id_token = session.pop("id_token", None)
     session.pop("user", None)
     session.pop("scopes", None)
+    session.pop("roles", None)
     if id_token:
         metadata = oauth.keycloak.load_server_metadata()
         return redirect(
