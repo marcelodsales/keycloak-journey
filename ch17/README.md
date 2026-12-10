@@ -1,18 +1,19 @@
-# Chapter 17 - Keeping It Alive
+# Chapter 15 - Operational Governance
 
-Multi-site operations: fencing, recovery, health checks, sizing, and upgrades.
+Configuration as Code, Admin REST API automation, upgrade strategies, and backup/recovery.
 
 ## starter/
 
-Complete multi-site deployment carried forward from ch16:
-- `Containerfile` - Image 26.8.2-5 with multi-site feature
-- `kubernetes/` - All Infinispan and Keycloak CRs from ch16
-- Realm JSONs for all three realms
+Realm JSONs carried forward from ch14 (multi-realm architecture):
+- `mediterranean-realm.json` - Holding realm with Organizations
+- `mediterranean-finance-realm.json` - Finance realm
+- `mediterranean-insurance-realm.json` - Insurance realm
 
 ## final/
 
-Same deployment resources plus operational scripts and configurations:
-- `kubernetes/infinispan/take-offline-batch.yaml` - Infinispan Batch CR for automated fencing
-- `kubernetes/keycloak/resource-limits.yaml` - Keycloak CR with sizing (CPU/memory requests and limits)
-- `scripts/recovery.sh` - Step-by-step multi-site recovery procedure
-- `scripts/health-check.sh` - Health check script for Keycloak and Infinispan
+Same realm JSONs plus operational resources created during the chapter:
+- `kubernetes/keycloak-realm-import.yaml` - KeycloakRealmImport CR with placeholder support
+- `scripts/realm-export.sh` - Realm export procedure (scale down, pod, copy, scale up)
+- `scripts/admin-api.sh` - Admin REST API examples with service account
+- `scripts/backup.sh` - pg_dump backup procedure
+- `kubernetes/keycloak-cr-upgrade.yaml` - Keycloak CR with Auto update strategy
