@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: keycloak-security
+  namespace: mediterranean-prod
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+    - name: keycloak-security
+      rules:
+        - alert: HighLoginFailureRate
+          expr: >
+            sum(increase(
+              keycloak_user_events_total{
+                event="login", error!=""}[5m]
+            )) > 50
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High login failure rate detected"
+            description: >
+              More than 50 failed logins in the last
+              5 minutes. Possible brute-force attempt.

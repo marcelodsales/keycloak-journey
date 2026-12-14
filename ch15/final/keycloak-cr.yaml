@@ -1,0 +1,32 @@
+apiVersion: k8s.keycloak.org/v2alpha1
+kind: Keycloak
+metadata:
+  name: keycloak
+  namespace: mediterranean-prod
+spec:
+  instances: 2
+  image: registry.mediterranean.internal/keycloak/keycloak-mediterranean:26.8.2-4a
+  hostname:
+    hostname: https://keycloak.mediterranean.com
+    admin: https://admin.mediterranean.com
+  db:
+    vendor: postgres
+    host: postgresql
+    database: keycloak
+    usernameSecret:
+      name: keycloak-db-secret
+      key: username
+    passwordSecret:
+      name: keycloak-db-secret
+      key: password
+  additionalOptions:
+    - name: event-metrics-user-tags
+      value: "realm,clientId"
+    - name: http-metrics-slos
+      value: "250,500,1000"
+    - name: spi-events-listener--mediterranean-event-logger--bootstrap-servers
+      value: "kafka.mediterranean.svc:9092"
+    - name: spi-events-listener--mediterranean-event-logger--user-events-topic
+      value: "keycloak-user-events"
+    - name: spi-events-listener--mediterranean-event-logger--admin-events-topic
+      value: "keycloak-admin-events"
