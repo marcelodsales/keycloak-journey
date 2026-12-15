@@ -1,10 +1,10 @@
-# Chapter 15 - Operational Governance
+# Chapter 17 - Operational Governance
 
 Configuration as Code, Admin REST API automation, upgrade strategies, and backup/recovery.
 
 ## starter/
 
-Realm JSONs carried forward from ch14 (multi-realm architecture):
+Realm JSONs carried forward from ch16 (multi-realm architecture):
 - `mediterranean-realm.json` - Holding realm with Organizations
 - `mediterranean-finance-realm.json` - Finance realm
 - `mediterranean-insurance-realm.json` - Insurance realm

@@ -1,19 +1,19 @@
 #!/bin/bash
 # Admin REST API examples using the med-automation service account
-# Created in Chapter 15 for CI/CD pipeline automation
+# Created in Chapter 17 for CI/CD pipeline automation
 
 set -euo pipefail
 
-ADMIN_URL="https://auth-admin.mediterranean.internal"
+ADMIN_URL="https://keycloak.mediterranean.com"
 CLIENT_ID="med-automation"
-CLIENT_SECRET="med-automation-secret"
+CLIENT_SECRET="${MED_AUTOMATION_SECRET}"
 
 echo "=== Obtain admin token ==="
 TOKEN=$(curl -s -X POST \
   "${ADMIN_URL}/realms/master/protocol/openid-connect/token" \
-  -d "grant_type=client_credentials" \
-  -d "client_id=${CLIENT_ID}" \
-  -d "client_secret=${CLIENT_SECRET}" \
+  --form-string "grant_type=client_credentials" \
+  --form-string "client_id=${CLIENT_ID}" \
+  --form-string "client_secret=${CLIENT_SECRET}" \
   | jq -r '.access_token')
 
 echo "=== List clients in mediterranean-finance ==="
@@ -28,9 +28,9 @@ curl -s -X GET \
   -H "Authorization: Bearer ${TOKEN}" \
   | jq '.[].name'
 
-echo "=== List members of med-finance organization ==="
+echo "=== List members of Mediterranean Digital organization ==="
 ORG_ID=$(curl -s -X GET \
-  "${ADMIN_URL}/admin/realms/mediterranean/organizations?search=med-finance" \
+  "${ADMIN_URL}/admin/realms/mediterranean/organizations?search=Mediterranean+Digital" \
   -H "Authorization: Bearer ${TOKEN}" \
   | jq -r '.[0].id')
 

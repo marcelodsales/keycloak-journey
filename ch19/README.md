@@ -1,12 +1,12 @@
-# Chapter 17 - Keeping It Alive
+# Chapter 19 - Keeping It Alive
 
 Multi-site operations: fencing, recovery, health checks, sizing, and upgrades.
 
 ## starter/
 
-Complete multi-site deployment carried forward from ch16:
+Complete multi-site deployment carried forward from ch18:
 - `Containerfile` - Image 26.8.2-5 with multi-site feature
-- `kubernetes/` - All Infinispan and Keycloak CRs from ch16
+- `kubernetes/` - All Infinispan and Keycloak CRs from ch18
 - Realm JSONs for all three realms
 
 ## final/

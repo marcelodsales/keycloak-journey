@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-DB_HOST="postgresql-prod.database.svc.cluster.local"
+DB_HOST="postgresql-prod.mediterranean-prod.svc.cluster.local"
 DB_USER="keycloak"
 DB_NAME="keycloak"
 BACKUP_DIR="/backups/keycloak"

@@ -1,0 +1,12 @@
+FROM quay.io/keycloak/keycloak:26.8.2
+
+COPY mediterranean-theme.jar /opt/keycloak/providers/
+COPY med-finance-policies.jar /opt/keycloak/providers/
+COPY mediterranean-providers-1.0.0.jar /opt/keycloak/providers/
+COPY GeoLite2-City.mmdb /opt/keycloak/data/GeoLite2-City.mmdb
+
+RUN /opt/keycloak/bin/kc.sh build \
+    --health-enabled=true \
+    --metrics-enabled=true \
+    --features=scripts,multi-site \
+    --event-metrics-user-enabled=true

@@ -10,7 +10,7 @@ spec:
       secret:
         name: ldap-credentials
         key: bind-password
-    FAPI_CLIENT_SECRET:
+    FINANCE_CLIENT_SECRET:
       secret:
         name: finance-client-secrets
         key: med-finance

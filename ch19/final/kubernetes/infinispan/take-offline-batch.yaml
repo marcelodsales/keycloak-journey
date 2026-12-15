@@ -2,7 +2,7 @@ apiVersion: infinispan.org/v2beta1
 kind: Batch
 metadata:
   name: take-offline-site-b
-  namespace: mediterranean
+  namespace: mediterranean-prod
 spec:
   cluster: infinispan
   config: |

@@ -41,7 +41,7 @@ curl -u "${INFINISPAN_USER}:${INFINISPAN_PASS}" -s \
 
 echo ""
 echo "=== Kubernetes Infinispan Status ==="
-kubectl get infinispan -n mediterranean -o json \
+kubectl get infinispan -n mediterranean-prod -o json \
   | jq '.items[].status.conditions' \
   | jq 'map({(.type): .status})' \
   | jq 'reduce .[] as $item ([]; . + [keys[] | select($item[.] != "True")]) |
