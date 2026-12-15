@@ -1,18 +1,27 @@
-# Chapter 19 - Keeping It Alive
+# Chapter 16 - What If This Goes Down?
 
-Multi-site operations: fencing, recovery, health checks, sizing, and upgrades.
+Single-cluster HA discovery, multi-site architecture with external Infinispan Server 15, deployment on two sites.
 
 ## starter/
 
-Complete multi-site deployment carried forward from ch18:
-- `Containerfile` - Image 26.8.2-5 with multi-site feature
-- `kubernetes/` - All Infinispan and Keycloak CRs from ch18
-- Realm JSONs for all three realms
+Realm JSONs and Containerfile carried forward from ch15:
+- `mediterranean-realm.json`
+- `mediterranean-finance-realm.json`
+- `mediterranean-insurance-realm.json`
+- `Containerfile` - Image 26.8.2-4 (before multi-site feature)
 
 ## final/
 
-Same deployment resources plus operational scripts and configurations:
-- `kubernetes/infinispan/take-offline-batch.yaml` - Infinispan Batch CR for automated fencing
-- `kubernetes/keycloak/resource-limits.yaml` - Keycloak CR with sizing (CPU/memory requests and limits)
-- `scripts/recovery.sh` - Step-by-step multi-site recovery procedure
-- `scripts/health-check.sh` - Health check script for Keycloak and Infinispan
+Updated Containerfile and all Kubernetes resources for multi-site deployment:
+- `Containerfile` - Image 26.8.2-5 (with --features=scripts,multi-site)
+- `kubernetes/infinispan/credentials-secret.yaml` - Infinispan authentication credentials
+- `kubernetes/infinispan/infinispan-cr.yaml` - Infinispan Server CR with cross-site config
+- `kubernetes/infinispan/cache-actiontokens.yaml` - Cache CR for actionTokens
+- `kubernetes/infinispan/cache-authenticationsessions.yaml` - Cache CR for authenticationSessions
+- `kubernetes/infinispan/cache-loginfailures.yaml` - Cache CR for loginFailures
+- `kubernetes/infinispan/cache-work.yaml` - Cache CR for work
+- `kubernetes/keycloak/keycloak-cr-multisite.yaml` - Full Keycloak CR for multi-site
+- `kubernetes/keycloak/remote-store-secret.yaml` - Secret for Keycloak-to-Infinispan auth
+- `mediterranean-realm.json`
+- `mediterranean-finance-realm.json`
+- `mediterranean-insurance-realm.json`

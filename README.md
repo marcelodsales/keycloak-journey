@@ -10,39 +10,40 @@ Each directory maps to a chapter in the book. The examples follow the story of *
 
 | Directory | Chapter | Description |
 |-----------|---------|-------------|
-| [`ch02/`](ch02/) | Getting to Know Keycloak | JavaScript frontend (Mediterranean Digital) authenticating via `keycloak-js`. Realm export. |
+| [`ch02/`](ch02/) | Platform Evaluation | JavaScript frontend (Mediterranean Digital) authenticating via `keycloak-js`. Realm export. |
 | [`ch03/`](ch03/) | Proof of Concept | Four applications, three teams: Digital frontend (JS + keycloak-js), Digital backend (Quarkus OIDC), Finance (Python + Flask + Authlib), Logistics (Spring Boot + SAML2). |
 
 ### Part II -- Building the Foundation
 
 | Directory | Chapter | Description |
 |-----------|---------|-------------|
-| [`ch04/`](ch04/) | The First Infrastructure | VM deployment: PostgreSQL, TLS, hostname, systemd, HAProxy (3 VMs). Application manifests. [OpenShift guide](ch04/final/openshift/guide/) with validated RHBK config. |
-| [`ch05/`](ch05/) | The Shared Environment and the SSO Surprise | Kubernetes deployment: Keycloak Operator, cert-manager TLS, PostgreSQL StatefulSet, namespace configuration. SSO discovery. |
-| [`ch06/`](ch06/) | Who Can Do What | RBAC: realm roles, client roles, unified-roles client scope. Digital frontend (JS) and backend (Quarkus) enforcement. Realm export. |
-| [`ch07/`](ch07/) | Authorization Scales | Groups, Mediterranean Health (.NET 10), GBAC, SAML roles. Health and Logistics apps. Realm export. |
-| [`ch08/`](ch08/) | Each Token in Its Place | Service Accounts (Client Credentials), OAuth2 Scopes, composite roles, Full Scope Allowed, token security. Finance (Flask) app. Realm export. |
-| [`ch09/`](ch09/) | Bringing Everyone In | User Federation (LDAP/AD), Identity Providers (Entra ID, Google). First production go-live. Realm export. |
-| [`ch10/`](ch10/) | Making It Ours | Themes and branding: login, account, email templates. Theme deployment. Realm export. |
-| [`ch11/`](ch11/) | Friction by Design | Authentication flows, MFA (OTP), Step-up Authentication (ACR/LoA). Realm export. |
+| [`ch04/`](ch04/) | Bare Metal Deployment | VM deployment: PostgreSQL, TLS, hostname, systemd, HAProxy (3 VMs). Application manifests. [OpenShift guide](ch04/final/openshift/guide/) with validated RHBK config. |
+| [`ch05/`](ch05/) | Kubernetes Consolidation | Kubernetes deployment: Keycloak Operator, cert-manager TLS, PostgreSQL StatefulSet, namespace configuration. SSO discovery. |
+| [`ch06/`](ch06/) | Role-Based Access Control | RBAC: realm roles, client roles, unified-roles client scope. Digital frontend (JS) and backend (Quarkus) enforcement. Realm export. |
+| [`ch07/`](ch07/) | Groups and Cross-Protocol Authorization | Groups, Mediterranean Health (.NET 10), GBAC, SAML roles. Health and Logistics apps. Realm export. |
+| [`ch08/`](ch08/) | Access Scoping and Machine-to-Machine Communication | Service Accounts (Client Credentials), OAuth2 Scopes, composite roles, Full Scope Allowed, token security. Finance (Flask) app. Realm export. |
+| [`ch09/`](ch09/) | External Identity Sources | User Federation (LDAP/AD), Identity Providers (Google, Healthcare Federation), User Storage SPI (Insurance). Realm export. |
+| [`ch10/`](ch10/) | Visual Identity and Login Experience | Themes and branding: login, account, email templates. Theme deployment. Realm export. |
+| [`ch11/`](ch11/) | From Development to Production | Production deployment, Entra ID for B2B partners, first go-lives (Digital, Finance, Logistics). Realm export. |
+| [`ch12/`](ch12/) | Multi-Factor Authentication and Step-up | Authentication flows, MFA (OTP), Step-up Authentication (ACR/LoA). Realm export. |
 
 ### Part III -- Advanced Security and Customization
 
 | Directory | Chapter | Description |
 |-----------|---------|-------------|
-| [`ch12/`](ch12/) | When Roles Are Not Enough | Authorization Services: resources, scopes, policies, permissions. Evaluation API. Realm export. |
-| [`ch13/`](ch13/) | When Configuration Is Not Enough | SPIs: Custom User Storage, Authenticator (geo-velocity), Event Listener. Realm export. |
-| [`ch14/`](ch14/) | The Night Shift | Offline Tokens, Token Exchange V2, FAPI 1.0 Baseline. Realm export. |
-| [`ch15/`](ch15/) | Watching the Watchers | Observability: metrics, events, Event Listener SPI for audit/SIEM, Grafana dashboards. Realm export. |
+| [`ch13/`](ch13/) | Fine-Grained Authorization with Authorization Services | Authorization Services: resources, scopes, policies, permissions. Evaluation API. Realm export. |
+| [`ch14/`](ch14/) | Extensibility: The SPI Architecture | SPIs: Custom User Storage, Authenticator (geo-velocity), Event Listener. Realm export. |
+| [`ch15/`](ch15/) | Token Lifecycle | Offline Tokens, Token Exchange V2, FAPI 1.0 Baseline. Realm export. |
+| [`ch16/`](ch16/) | Observability and Auditing | Observability: metrics, events, Event Listener SPI for audit/SIEM, Grafana dashboards. Realm export. |
 
 ### Part IV -- Operations and Scale
 
 | Directory | Chapter | Description |
 |-----------|---------|-------------|
-| [`ch16/`](ch16/) | The Enterprise Path | Hybrid multi-realm architecture (Organizations + separate realms). Identity Brokering. Three realm exports. |
-| [`ch17/`](ch17/) | Running the Platform | KeycloakRealmImport CR, Admin REST API automation, upgrade procedures, backup/recovery. Kubernetes manifests, automation scripts. Three realm exports. |
-| [`ch18/`](ch18/) | What If This Goes Down? | HA single-cluster, Infinispan Server 15 cross-site, multi-site architecture. Kubernetes manifests, custom Containerfile. Three realm exports. |
-| [`ch19/`](ch19/) | Keeping It Alive | Multi-site operations: fencing, recovery, health checks, sizing, upgrade procedures. Kubernetes manifests, operational scripts. Three realm exports. |
+| [`ch17/`](ch17/) | Multi-Realm Isolation | Hybrid multi-realm architecture (Organizations + separate realms). Identity Brokering. Three realm exports. |
+| [`ch18/`](ch18/) | Operational Governance | KeycloakRealmImport CR, Admin REST API automation, upgrade procedures, backup/recovery. Kubernetes manifests, automation scripts. Three realm exports. |
+| [`ch19/`](ch19/) | High Availability and Fault Tolerance | HA single-cluster, Infinispan Server 15 cross-site, multi-site architecture. Kubernetes manifests, custom Containerfile. Three realm exports. |
+| [`ch20/`](ch20/) | Multi-Site Operations | Multi-site operations: fencing, recovery, health checks, sizing, upgrade procedures. Kubernetes manifests, operational scripts. Three realm exports. |
 
 From Chapter 3 onwards, each chapter provides a `starter/` directory (before integration) and a `final/` directory (after all steps) where applicable.
 

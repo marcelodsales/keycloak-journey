@@ -2,7 +2,7 @@ apiVersion: k8s.keycloak.org/v2beta1
 kind: Keycloak
 metadata:
   name: mediterranean-kc
-  namespace: mediterranean-prod
+  namespace: mediterranean
 spec:
   hostname:
     hostname: https://auth.mediterranean.com
@@ -37,7 +37,7 @@ spec:
     - name: spi-events-listener--mediterranean-event-logger--bootstrap-servers
       value: "kafka.mediterranean.svc:9092"
     - name: cache-remote-host
-      value: "infinispan.mediterranean-prod.svc"
+      value: "infinispan.mediterranean.svc"
     - name: cache-remote-port
       value: "11222"
     - name: cache-remote-username

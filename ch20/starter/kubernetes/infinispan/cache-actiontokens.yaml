@@ -1,11 +1,11 @@
 apiVersion: infinispan.org/v2beta1
 kind: Cache
 metadata:
-  name: work
-  namespace: mediterranean-prod
+  name: actiontokens
+  namespace: mediterranean
 spec:
   clusterName: infinispan
-  name: work
+  name: actionTokens
   template: |-
     distributedCache:
       mode: "SYNC"

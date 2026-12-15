@@ -2,7 +2,7 @@ apiVersion: infinispan.org/v1
 kind: Infinispan
 metadata:
   name: infinispan
-  namespace: mediterranean
+  namespace: mediterranean-prod
 spec:
   replicas: 3
   service:
@@ -28,6 +28,6 @@ spec:
       locations:
         - name: site-b
           clusterName: infinispan
-          namespace: mediterranean
+          namespace: mediterranean-prod
           url: kubernetes://api.site-b.mediterranean.internal:6443
           secretName: xsite-token-secret

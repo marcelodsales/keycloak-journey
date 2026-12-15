@@ -15,6 +15,51 @@
   "defaultSignatureAlgorithm": "RS256",
   "loginTheme": "mediterranean",
   "emailTheme": "mediterranean",
+  "eventsEnabled": true,
+  "eventsExpiration": 7776000,
+  "eventsListeners": [
+    "jboss-logging",
+    "mediterranean-event-logger"
+  ],
+  "enabledEventTypes": [],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "organizationsEnabled": true,
+  "organizations": [
+    {
+      "name": "Mediterranean Digital",
+      "alias": "med-digital",
+      "enabled": true,
+      "domains": [
+        {
+          "name": "digital.mediterranean.com",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "name": "Mediterranean Logistics",
+      "alias": "med-logistics",
+      "enabled": true,
+      "domains": [
+        {
+          "name": "logistics.mediterranean.com",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "name": "Mediterranean Corporate",
+      "alias": "med-corporate",
+      "enabled": true,
+      "domains": [
+        {
+          "name": "corporate.mediterranean.com",
+          "verified": true
+        }
+      ]
+    }
+  ],
   "roles": {
     "realm": [
       {
@@ -107,18 +152,6 @@
           "composite": false
         }
       ],
-      "med-finance": [
-        {
-          "name": "report-viewer",
-          "description": "Can view financial reports",
-          "composite": false
-        },
-        {
-          "name": "report-editor",
-          "description": "Can edit financial reports",
-          "composite": false
-        }
-      ],
       "med-logistics": [
         {
           "name": "shipment-tracker",
@@ -149,63 +182,13 @@
           "subGroups": [
             {
               "name": "engineering",
-              "path": "/mediterranean/digital/engineering",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [],
-              "clientRoles": {}
+              "path": "/mediterranean/digital/engineering"
             },
             {
               "name": "operations",
-              "path": "/mediterranean/digital/operations",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [],
-              "clientRoles": {}
+              "path": "/mediterranean/digital/operations"
             }
-          ],
-          "attributes": {},
-          "realmRoles": [],
-          "clientRoles": {}
-        },
-        {
-          "name": "finance",
-          "path": "/mediterranean/finance",
-          "subGroups": [
-            {
-              "name": "analysts",
-              "path": "/mediterranean/finance/analysts",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [],
-              "clientRoles": {
-                "med-finance": [
-                  "report-viewer",
-                  "report-editor"
-                ]
-              }
-            },
-            {
-              "name": "managers",
-              "path": "/mediterranean/finance/managers",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [
-                "manager"
-              ],
-              "clientRoles": {
-                "med-finance": [
-                  "report-viewer",
-                  "report-editor"
-                ]
-              }
-            }
-          ],
-          "attributes": {},
-          "realmRoles": [
-            "employee"
-          ],
-          "clientRoles": {}
+          ]
         },
         {
           "name": "logistics",
@@ -213,93 +196,20 @@
           "subGroups": [
             {
               "name": "warehouse",
-              "path": "/mediterranean/logistics/warehouse",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [],
-              "clientRoles": {
-                "med-logistics": [
-                  "shipment-tracker"
-                ]
-              }
+              "path": "/mediterranean/logistics/warehouse"
             },
             {
               "name": "partners",
-              "path": "/mediterranean/logistics/partners",
-              "subGroups": [],
-              "attributes": {},
-              "realmRoles": [],
-              "clientRoles": {}
+              "path": "/mediterranean/logistics/partners"
             }
-          ],
-          "attributes": {},
-          "realmRoles": [
-            "employee"
-          ],
-          "clientRoles": {}
+          ]
         },
         {
           "name": "corporate",
           "path": "/mediterranean/corporate",
-          "subGroups": [],
-          "attributes": {},
-          "realmRoles": [
-            "employee"
-          ],
-          "clientRoles": {}
+          "subGroups": []
         }
-      ],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "Corporate",
-      "path": "/Corporate",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "Finance",
-      "path": "/Finance",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "Engineering",
-      "path": "/Engineering",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "Operations",
-      "path": "/Operations",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "Executives",
-      "path": "/Executives",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
-    },
-    {
-      "name": "finance-team",
-      "path": "/finance-team",
-      "subGroups": [],
-      "attributes": {},
-      "realmRoles": [],
-      "clientRoles": {}
+      ]
     }
   ],
   "users": [
@@ -309,7 +219,7 @@
       "emailVerified": true,
       "firstName": "Daniel",
       "lastName": "Test",
-      "email": "daniel@mediterranean.com",
+      "email": "daniel@digital.mediterranean.com",
       "credentials": [
         {
           "type": "password",
@@ -332,35 +242,12 @@
       ]
     },
     {
-      "username": "camila",
-      "enabled": true,
-      "emailVerified": true,
-      "firstName": "Camila",
-      "lastName": "Test",
-      "email": "camila@mediterranean.com",
-      "credentials": [
-        {
-          "type": "password",
-          "value": "password123",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "default-roles-mediterranean",
-        "employee"
-      ],
-      "clientRoles": {},
-      "groups": [
-        "/mediterranean/digital/engineering"
-      ]
-    },
-    {
       "username": "sofia",
       "enabled": true,
       "emailVerified": true,
       "firstName": "Sofia",
       "lastName": "Test",
-      "email": "sofia@mediterranean.com",
+      "email": "sofia@logistics.mediterranean.com",
       "credentials": [
         {
           "type": "password",
@@ -383,12 +270,17 @@
       ]
     },
     {
-      "username": "ana",
+      "username": "lucas",
       "enabled": true,
       "emailVerified": true,
-      "firstName": "Ana",
+      "firstName": "Lucas",
       "lastName": "Test",
-      "email": "ana@mediterranean.com",
+      "email": "lucas@corporate.mediterranean.com",
+      "attributes": {
+        "department": [
+          "Corporate"
+        ]
+      },
       "credentials": [
         {
           "type": "password",
@@ -399,76 +291,16 @@
       "realmRoles": [
         "default-roles-mediterranean",
         "employee"
-      ],
-      "clientRoles": {
-        "med-finance": [
-          "report-viewer",
-          "report-editor"
-        ]
-      },
-      "groups": [
-        "/mediterranean/finance/analysts",
-        "/finance-team"
       ]
-    },
-    {
-      "username": "service-account-digital-backend",
-      "enabled": true,
-      "emailVerified": false,
-      "serviceAccountClientId": "digital-backend",
-      "realmRoles": [
-        "default-roles-mediterranean"
-      ],
-      "clientRoles": {
-        "med-finance": [
-          "report-viewer"
-        ]
-      },
-      "groups": []
     }
   ],
   "clients": [
     {
-      "clientId": "med-digital",
-      "name": "Mediterranean Digital",
-      "enabled": true,
-      "publicClient": true,
-      "clientAuthenticatorType": "client-secret",
-      "standardFlowEnabled": true,
-      "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": false,
-      "protocol": "openid-connect",
-      "redirectUris": [
-        "http://localhost:3000/*"
-      ],
-      "webOrigins": [
-        "http://localhost:3000"
-      ],
-      "rootUrl": "",
-      "baseUrl": "",
-      "adminUrl": "",
-      "fullScopeAllowed": true,
-      "defaultClientScopes": [
-        "web-origins",
-        "acr",
-        "profile",
-        "roles",
-        "basic",
-        "email"
-      ],
-      "optionalClientScopes": [
-        "address",
-        "phone",
-        "offline_access",
-        "microprofile-jwt"
-      ]
-    },
-    {
       "clientId": "digital-frontend",
       "name": "Digital Frontend",
       "enabled": true,
-      "publicClient": true,
+      "publicClient": false,
+      "secret": "digital-frontend-secret",
       "clientAuthenticatorType": "client-secret",
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
@@ -484,9 +316,6 @@
       "webOrigins": [
         "http://localhost:3000"
       ],
-      "rootUrl": "",
-      "baseUrl": "",
-      "adminUrl": "",
       "fullScopeAllowed": false,
       "defaultClientScopes": [
         "web-origins",
@@ -500,7 +329,8 @@
         "address",
         "phone",
         "offline_access",
-        "microprofile-jwt"
+        "microprofile-jwt",
+        "organization"
       ],
       "protocolMappers": [
         {
@@ -513,20 +343,6 @@
             "id.token.claim": "false",
             "lightweight.claim": "false",
             "access.token.claim": "true",
-            "introspection.token.claim": "true"
-          }
-        },
-        {
-          "name": "groups",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-group-membership-mapper",
-          "consentRequired": false,
-          "config": {
-            "full.path": "true",
-            "id.token.claim": "true",
-            "access.token.claim": "true",
-            "claim.name": "groups",
-            "userinfo.token.claim": "true",
             "introspection.token.claim": "true"
           }
         }
@@ -546,50 +362,7 @@
       "protocol": "openid-connect",
       "redirectUris": [],
       "webOrigins": [],
-      "rootUrl": "",
-      "baseUrl": "",
-      "adminUrl": "",
       "fullScopeAllowed": false,
-      "defaultClientScopes": [
-        "web-origins",
-        "acr",
-        "profile",
-        "roles",
-        "basic",
-        "email"
-      ],
-      "optionalClientScopes": [
-        "address",
-        "phone",
-        "offline_access",
-        "microprofile-jwt"
-      ]
-    },
-    {
-      "clientId": "med-finance",
-      "name": "Mediterranean Finance",
-      "enabled": true,
-      "publicClient": false,
-      "clientAuthenticatorType": "client-secret",
-      "secret": "med-finance-secret",
-      "standardFlowEnabled": true,
-      "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": false,
-      "protocol": "openid-connect",
-      "redirectUris": [
-        "http://localhost:5001/auth"
-      ],
-      "webOrigins": [
-        "http://localhost:5001"
-      ],
-      "rootUrl": "",
-      "baseUrl": "",
-      "adminUrl": "",
-      "fullScopeAllowed": true,
-      "attributes": {
-        "post.logout.redirect.uris": "http://localhost:5001/*"
-      },
       "defaultClientScopes": [
         "web-origins",
         "acr",
@@ -626,8 +399,6 @@
         "http://localhost:8082/login/saml2/sso/keycloak"
       ],
       "adminUrl": "http://localhost:8082/login/saml2/sso/keycloak",
-      "rootUrl": "",
-      "baseUrl": "",
       "fullScopeAllowed": true,
       "protocolMappers": [
         {
@@ -643,6 +414,41 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "med-corporate",
+      "name": "Mediterranean Corporate",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "med-corporate-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "https://corporate.apps.mediterranean.internal/*"
+      ],
+      "webOrigins": [
+        "https://corporate.apps.mediterranean.internal"
+      ],
+      "fullScopeAllowed": true,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt",
+        "organization"
+      ]
     }
   ],
   "identityProviders": [
@@ -651,9 +457,6 @@
       "providerId": "google",
       "enabled": true,
       "trustEmail": true,
-      "storeToken": false,
-      "addReadTokenRoleOnCreate": false,
-      "firstBrokerLoginFlowAlias": "first broker login",
       "config": {
         "syncMode": "IMPORT",
         "clientId": "REPLACE_WITH_GOOGLE_CLIENT_ID",
@@ -667,9 +470,6 @@
       "providerId": "oidc",
       "enabled": true,
       "trustEmail": false,
-      "storeToken": false,
-      "addReadTokenRoleOnCreate": false,
-      "firstBrokerLoginFlowAlias": "first broker login",
       "config": {
         "syncMode": "IMPORT",
         "clientId": "REPLACE_WITH_ENTRA_CLIENT_ID",
@@ -679,6 +479,44 @@
         "userInfoUrl": "https://graph.microsoft.com/oidc/userinfo",
         "jwksUrl": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/discovery/v2.0/keys",
         "issuer": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/v2.0",
+        "useJwksUrl": "true",
+        "defaultScope": "openid profile email"
+      }
+    },
+    {
+      "alias": "finance-realm",
+      "displayName": "Mediterranean Finance",
+      "providerId": "oidc",
+      "enabled": true,
+      "trustEmail": true,
+      "firstBrokerLoginFlowAlias": "Detect Existing Broker User",
+      "config": {
+        "syncMode": "IMPORT",
+        "clientId": "https://auth.mediterranean.com/realms/mediterranean",
+        "clientSecret": "holding-broker-secret",
+        "authorizationUrl": "https://auth.mediterranean.com/realms/mediterranean-finance/protocol/openid-connect/auth",
+        "tokenUrl": "https://auth.mediterranean.com/realms/mediterranean-finance/protocol/openid-connect/token",
+        "jwksUrl": "https://auth.mediterranean.com/realms/mediterranean-finance/protocol/openid-connect/certs",
+        "issuer": "https://auth.mediterranean.com/realms/mediterranean-finance",
+        "useJwksUrl": "true",
+        "defaultScope": "openid profile email"
+      }
+    },
+    {
+      "alias": "insurance-realm",
+      "displayName": "Mediterranean Insurance",
+      "providerId": "oidc",
+      "enabled": true,
+      "trustEmail": true,
+      "firstBrokerLoginFlowAlias": "Detect Existing Broker User",
+      "config": {
+        "syncMode": "IMPORT",
+        "clientId": "https://auth.mediterranean.com/realms/mediterranean",
+        "clientSecret": "holding-broker-secret",
+        "authorizationUrl": "https://auth.mediterranean.com/realms/mediterranean-insurance/protocol/openid-connect/auth",
+        "tokenUrl": "https://auth.mediterranean.com/realms/mediterranean-insurance/protocol/openid-connect/token",
+        "jwksUrl": "https://auth.mediterranean.com/realms/mediterranean-insurance/protocol/openid-connect/certs",
+        "issuer": "https://auth.mediterranean.com/realms/mediterranean-insurance",
         "useJwksUrl": "true",
         "defaultScope": "openid profile email"
       }
@@ -694,234 +532,85 @@
             {
               "name": "username",
               "providerId": "user-attribute-ldap-mapper",
-              "subComponents": {},
               "config": {
-                "ldap.attribute": [
-                  "sAMAccountName"
-                ],
-                "is.mandatory.in.ldap": [
-                  "true"
-                ],
-                "read.only": [
-                  "true"
-                ],
-                "always.read.value.from.ldap": [
-                  "true"
-                ],
-                "user.model.attribute": [
-                  "username"
-                ]
+                "ldap.attribute": ["sAMAccountName"],
+                "is.mandatory.in.ldap": ["true"],
+                "read.only": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "user.model.attribute": ["username"]
               }
             },
             {
               "name": "email",
               "providerId": "user-attribute-ldap-mapper",
-              "subComponents": {},
               "config": {
-                "ldap.attribute": [
-                  "mail"
-                ],
-                "is.mandatory.in.ldap": [
-                  "false"
-                ],
-                "read.only": [
-                  "true"
-                ],
-                "always.read.value.from.ldap": [
-                  "true"
-                ],
-                "user.model.attribute": [
-                  "email"
-                ]
+                "ldap.attribute": ["mail"],
+                "is.mandatory.in.ldap": ["false"],
+                "read.only": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "user.model.attribute": ["email"]
               }
             },
             {
               "name": "first name",
               "providerId": "user-attribute-ldap-mapper",
-              "subComponents": {},
               "config": {
-                "ldap.attribute": [
-                  "givenName"
-                ],
-                "is.mandatory.in.ldap": [
-                  "true"
-                ],
-                "read.only": [
-                  "true"
-                ],
-                "always.read.value.from.ldap": [
-                  "true"
-                ],
-                "user.model.attribute": [
-                  "firstName"
-                ]
+                "ldap.attribute": ["givenName"],
+                "is.mandatory.in.ldap": ["true"],
+                "read.only": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "user.model.attribute": ["firstName"]
               }
             },
             {
               "name": "last name",
               "providerId": "user-attribute-ldap-mapper",
-              "subComponents": {},
               "config": {
-                "ldap.attribute": [
-                  "sn"
-                ],
-                "is.mandatory.in.ldap": [
-                  "true"
-                ],
-                "read.only": [
-                  "true"
-                ],
-                "always.read.value.from.ldap": [
-                  "true"
-                ],
-                "user.model.attribute": [
-                  "lastName"
-                ]
+                "ldap.attribute": ["sn"],
+                "is.mandatory.in.ldap": ["true"],
+                "read.only": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "user.model.attribute": ["lastName"]
               }
             },
             {
               "name": "MSAD account controls",
               "providerId": "msad-user-account-control-mapper",
-              "subComponents": {},
               "config": {}
-            },
-            {
-              "name": "ad-group-mapper",
-              "providerId": "group-ldap-mapper",
-              "subComponents": {},
-              "config": {
-                "groups.dn": [
-                  "ou=Groups,dc=mediterranean,dc=internal"
-                ],
-                "group.name.ldap.attribute": [
-                  "cn"
-                ],
-                "group.object.classes": [
-                  "group"
-                ],
-                "preserve.group.inheritance": [
-                  "true"
-                ],
-                "membership.ldap.attribute": [
-                  "member"
-                ],
-                "membership.attribute.type": [
-                  "DN"
-                ],
-                "membership.user.ldap.attribute": [
-                  "sAMAccountName"
-                ],
-                "mode": [
-                  "READ_ONLY"
-                ],
-                "user.roles.retrieve.strategy": [
-                  "LOAD_GROUPS_BY_MEMBER_ATTRIBUTE"
-                ],
-                "drop.non.existing.groups.during.sync": [
-                  "false"
-                ]
-              }
             },
             {
               "name": "corporate-employee-role",
               "providerId": "hardcoded-ldap-role-mapper",
-              "subComponents": {},
               "config": {
-                "role": [
-                  "employee"
-                ]
+                "role": ["employee"]
               }
             }
           ]
         },
         "config": {
-          "enabled": [
-            "true"
-          ],
-          "vendor": [
-            "ad"
-          ],
-          "connectionUrl": [
-            "ldaps://ad.mediterranean.internal:636"
-          ],
-          "bindDn": [
-            "cn=keycloak-svc,ou=ServiceAccounts,dc=mediterranean,dc=internal"
-          ],
-          "bindCredential": [
-            "REPLACE_WITH_BIND_PASSWORD"
-          ],
-          "editMode": [
-            "READ_ONLY"
-          ],
-          "usersDn": [
-            "ou=Users,dc=mediterranean,dc=internal"
-          ],
-          "usernameLDAPAttribute": [
-            "sAMAccountName"
-          ],
-          "rdnLDAPAttribute": [
-            "cn"
-          ],
-          "uuidLDAPAttribute": [
-            "objectGUID"
-          ],
-          "userObjectClasses": [
-            "person, organizationalPerson, user"
-          ],
-          "importEnabled": [
-            "true"
-          ],
-          "syncRegistrations": [
-            "false"
-          ],
-          "authType": [
-            "simple"
-          ],
-          "searchScope": [
-            "2"
-          ],
-          "pagination": [
-            "true"
-          ],
-          "connectionPooling": [
-            "true"
-          ],
-          "useTruststoreSpi": [
-            "always"
-          ],
-          "fullSyncPeriod": [
-            "86400"
-          ],
-          "changedSyncPeriod": [
-            "3600"
-          ],
-          "cachePolicy": [
-            "DEFAULT"
-          ],
-          "batchSizeForSync": [
-            "1000"
-          ]
+          "enabled": ["true"],
+          "vendor": ["ad"],
+          "connectionUrl": ["ldaps://ad.mediterranean.internal:636"],
+          "bindDn": ["cn=keycloak-svc,ou=ServiceAccounts,dc=mediterranean,dc=internal"],
+          "bindCredential": ["REPLACE_WITH_BIND_PASSWORD"],
+          "editMode": ["READ_ONLY"],
+          "usersDn": ["ou=Users,dc=mediterranean,dc=internal"],
+          "usernameLDAPAttribute": ["sAMAccountName"],
+          "rdnLDAPAttribute": ["cn"],
+          "uuidLDAPAttribute": ["objectGUID"],
+          "userObjectClasses": ["person, organizationalPerson, user"],
+          "importEnabled": ["true"],
+          "syncRegistrations": ["false"],
+          "authType": ["simple"],
+          "searchScope": ["2"],
+          "pagination": ["true"],
+          "connectionPooling": ["true"],
+          "useTruststoreSpi": ["always"],
+          "fullSyncPeriod": ["86400"],
+          "changedSyncPeriod": ["3600"],
+          "cachePolicy": ["DEFAULT"],
+          "batchSizeForSync": ["1000"]
         }
-      }
-    ]
-  },
-  "scopeMappings": [
-    {
-      "client": "digital-frontend",
-      "roles": [
-        "employee",
-        "manager"
-      ]
-    }
-  ],
-  "clientScopeMappings": {
-    "digital-frontend": [
-      {
-        "client": "digital-frontend",
-        "roles": [
-          "catalog-editor",
-          "price-manager"
-        ]
       }
     ]
   },
@@ -942,25 +631,19 @@
           "authenticator": "auth-cookie",
           "authenticatorFlow": false,
           "requirement": "ALTERNATIVE",
-          "priority": 10,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 10
         },
         {
           "authenticator": "identity-provider-redirector",
           "authenticatorFlow": false,
           "requirement": "ALTERNATIVE",
-          "priority": 20,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 20
         },
         {
           "authenticatorFlow": true,
           "requirement": "ALTERNATIVE",
           "priority": 30,
-          "autheticatorFlow": true,
-          "flowAlias": "mediterranean-stepup-forms",
-          "userSetupAllowed": false
+          "flowAlias": "mediterranean-stepup-forms"
         }
       ]
     },
@@ -975,23 +658,18 @@
           "authenticatorFlow": true,
           "requirement": "CONDITIONAL",
           "priority": 10,
-          "autheticatorFlow": true,
-          "flowAlias": "1st Condition Flow",
-          "userSetupAllowed": false
+          "flowAlias": "1st Condition Flow"
         },
         {
           "authenticatorFlow": true,
           "requirement": "CONDITIONAL",
           "priority": 20,
-          "autheticatorFlow": true,
-          "flowAlias": "2nd Condition Flow",
-          "userSetupAllowed": false
+          "flowAlias": "2nd Condition Flow"
         }
       ]
     },
     {
       "alias": "1st Condition Flow",
-      "description": "Level 1 - Username and password",
       "providerId": "basic-flow",
       "topLevel": false,
       "builtIn": false,
@@ -1001,23 +679,18 @@
           "authenticator": "conditional-level-of-authentication",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
-          "priority": 10,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 10
         },
         {
           "authenticator": "auth-username-password-form",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
-          "priority": 20,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 20
         }
       ]
     },
     {
       "alias": "2nd Condition Flow",
-      "description": "Level 2 - OTP",
       "providerId": "basic-flow",
       "topLevel": false,
       "builtIn": false,
@@ -1027,17 +700,34 @@
           "authenticator": "conditional-level-of-authentication",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
-          "priority": 10,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 10
         },
         {
           "authenticator": "auth-otp-form",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
-          "priority": 20,
-          "autheticatorFlow": false,
-          "userSetupAllowed": false
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "Detect Existing Broker User",
+      "description": "First login flow for cross-realm brokering",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-detect-existing-broker-user",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "idp-auto-link",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20
         }
       ]
     }
@@ -1061,15 +751,13 @@
   "attributes": {
     "acr.loa.map": "{\"bronze\": 1, \"silver\": 2}"
   },
-  "otpPolicyType": "totp",
-  "otpPolicyAlgorithm": "HmacSHA1",
-  "otpPolicyDigits": 6,
-  "otpPolicyPeriod": 30,
-  "otpPolicyLookAheadWindow": 1,
-  "otpPolicyInitialCounter": 0,
-  "otpSupportedApplications": [
-    "totpAppFreeOTPName",
-    "totpAppGoogleName",
-    "totpAppMicrosoftAuthenticatorName"
+  "scopeMappings": [
+    {
+      "client": "digital-frontend",
+      "roles": [
+        "employee",
+        "manager"
+      ]
+    }
   ]
 }
