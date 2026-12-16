@@ -1,0 +1,84 @@
+@page
+@model MedHealth.Pages.IndexModel
+@{
+    ViewData["Title"] = "Mediterranean Health";
+}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Mediterranean Health</span>
+            <div class="navbar-nav ms-auto align-items-center">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="navbar-text me-3">@User.Identity.Name</span>
+                    <form method="post" asp-page-handler="Logout" class="d-inline">
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-outline-light btn-sm" href="/login">Login</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Patient Appointments</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Maria Costa</td>
+                                <td>2026-12-16</td>
+                                <td>Cardiology</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Giuseppe Romano</td>
+                                <td>2026-12-17</td>
+                                <td>General</td>
+                                <td><span class="badge bg-warning">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Elena Navarro</td>
+                                <td>2026-12-18</td>
+                                <td>Dermatology</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Please log in to view patient appointments.
+            </div>
+        }
+    </div>
+</body>
+</html>

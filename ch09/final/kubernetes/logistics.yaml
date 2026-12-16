@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: med-logistics
+  namespace: mediterranean-dev
+  labels:
+    app: med-logistics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: med-logistics
+  template:
+    metadata:
+      labels:
+        app: med-logistics
+    spec:
+      containers:
+        - name: med-logistics
+          image: ghcr.io/marcelodsales/keycloak-journey/med-logistics:ch09
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8082
+          env:
+            - name: KEYCLOAK_SAML_METADATA
+              value: "https://mediterranean-kc-service.mediterranean-dev.svc.cluster.local:8443/realms/mediterranean/protocol/saml/descriptor"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Djavax.net.ssl.trustStore=/etc/ssl/mediterranean/truststore.jks -Djavax.net.ssl.trustStorePassword=changeit"
+          volumeMounts:
+            - name: ca-cert
+              mountPath: /etc/ssl/mediterranean
+              readOnly: true
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "1000m"
+      initContainers:
+        - name: create-truststore
+          image: eclipse-temurin:21-jre-alpine
+          command: ["sh", "-c"]
+          args:
+            - |
+              cp $JAVA_HOME/lib/security/cacerts /etc/ssl/mediterranean/truststore.jks
+              chmod 644 /etc/ssl/mediterranean/truststore.jks
+              keytool -importcert -noprompt \
+                -alias mediterranean-ca \
+                -file /etc/ssl/ca/corporate-ca.pem \
+                -keystore /etc/ssl/mediterranean/truststore.jks \
+                -storepass changeit
+          volumeMounts:
+            - name: ca-secret
+              mountPath: /etc/ssl/ca
+              readOnly: true
+            - name: ca-cert
+              mountPath: /etc/ssl/mediterranean
+      volumes:
+        - name: ca-secret
+          secret:
+            secretName: corporate-ca-pem
+        - name: ca-cert
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: med-logistics
+  namespace: mediterranean-dev
+spec:
+  selector:
+    app: med-logistics
+  ports:
+    - port: 8082
+      targetPort: 8082
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: med-logistics
+  namespace: mediterranean-dev
+  annotations:
+    cert-manager.io/cluster-issuer: "mediterranean-ca-issuer"
+spec:
+  tls:
+    - hosts:
+        - logistics-dev.mediterranean.com
+      secretName: med-logistics-tls
+  rules:
+    - host: logistics-dev.mediterranean.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: med-logistics
+                port:
+                  number: 8082

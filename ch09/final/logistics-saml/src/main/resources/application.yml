@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  security:
+    saml2:
+      relyingparty:
+        registration:
+          keycloak:
+            entity-id: ${SAML_ENTITY_ID:med-logistics}
+            signing:
+              credentials:
+                - private-key-location: classpath:saml/sp-key.pem
+                  certificate-location: classpath:saml/sp-cert.pem
+            assertingparty:
+              metadata-uri: ${KEYCLOAK_SAML_METADATA:http://localhost:8080/realms/mediterranean/protocol/saml/descriptor}
+            acs:
+              location: "{baseUrl}/login/saml2/sso/{registrationId}"
+
+logging:
+  level:
+    org.springframework.security: ${LOG_LEVEL_SECURITY:INFO}

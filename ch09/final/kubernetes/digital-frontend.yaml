@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: med-digital-frontend
+  namespace: mediterranean-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: med-digital-frontend
+  template:
+    metadata:
+      labels:
+        app: med-digital-frontend
+    spec:
+      containers:
+        - name: med-digital-frontend
+          image: ghcr.io/marcelodsales/keycloak-journey/med-digital-frontend:ch09
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: KEYCLOAK_URL
+              value: "https://keycloak-dev.mediterranean.com"
+            - name: KEYCLOAK_REALM
+              value: "mediterranean"
+            - name: KEYCLOAK_CLIENT_ID
+              value: "med-digital-frontend"
+            - name: BACKEND_URL
+              value: "https://digital-api-dev.mediterranean.com"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: med-digital-frontend
+  namespace: mediterranean-dev
+spec:
+  selector:
+    app: med-digital-frontend
+  ports:
+    - port: 3000
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: med-digital-frontend
+  namespace: mediterranean-dev
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: digital-dev.mediterranean.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: med-digital-frontend
+                port:
+                  number: 3000
+  tls:
+    - hosts:
+        - digital-dev.mediterranean.com
+      secretName: digital-frontend-tls

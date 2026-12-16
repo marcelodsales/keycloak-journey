@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: med-finance
+  namespace: mediterranean-dev
+  labels:
+    app: med-finance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: med-finance
+  template:
+    metadata:
+      labels:
+        app: med-finance
+    spec:
+      containers:
+        - name: med-finance
+          image: ghcr.io/marcelodsales/keycloak-journey/med-finance:ch09
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5001
+          env:
+            - name: KEYCLOAK_URL
+              value: "https://keycloak-dev.mediterranean.com"
+            - name: KEYCLOAK_REALM
+              value: "mediterranean"
+            - name: KEYCLOAK_CLIENT_ID
+              value: "med-finance"
+            - name: KEYCLOAK_CLIENT_SECRET
+              value: "med-finance-secret"
+            - name: FLASK_SECRET_KEY
+              value: "finance-k8s-session-key"
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: med-finance
+  namespace: mediterranean-dev
+spec:
+  selector:
+    app: med-finance
+  ports:
+    - port: 5001
+      targetPort: 5001
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: med-finance
+  namespace: mediterranean-dev
+  annotations:
+    cert-manager.io/cluster-issuer: "mediterranean-ca-issuer"
+spec:
+  tls:
+    - hosts:
+        - finance-dev.mediterranean.com
+      secretName: med-finance-tls
+  rules:
+    - host: finance-dev.mediterranean.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: med-finance
+                port:
+                  number: 5001

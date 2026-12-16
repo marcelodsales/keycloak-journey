@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: med-health
+  namespace: mediterranean-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: med-health
+  template:
+    metadata:
+      labels:
+        app: med-health
+    spec:
+      containers:
+        - name: med-health
+          image: ghcr.io/marcelodsales/keycloak-journey/med-health:ch09
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5002
+          env:
+            - name: KEYCLOAK_URL
+              value: "https://keycloak-dev.mediterranean.com"
+            - name: KEYCLOAK_REALM
+              value: "mediterranean"
+            - name: KEYCLOAK_CLIENT_ID
+              value: "med-health"
+            - name: KEYCLOAK_CLIENT_SECRET
+              value: "med-health-secret"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: med-health
+  namespace: mediterranean-dev
+spec:
+  selector:
+    app: med-health
+  ports:
+    - port: 5002
+      targetPort: 5002
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: med-health
+  namespace: mediterranean-dev
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: health-dev.mediterranean.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: med-health
+                port:
+                  number: 5002
+  tls:
+    - hosts:
+        - health-dev.mediterranean.com
+      secretName: health-tls
