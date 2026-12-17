@@ -10,11 +10,11 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/config.json', (req, res) => {
+app.get('/config', (req, res) => {
   res.json({
-    keycloakUrl: process.env.KEYCLOAK_URL || 'http://localhost:8080',
-    realm: process.env.KEYCLOAK_REALM || 'mediterranean',
-    clientId: process.env.KEYCLOAK_CLIENT_ID || 'med-digital-frontend',
+    keycloakUrl: process.env.KEYCLOAK_URL || 'https://keycloak-dev.mediterranean.com',
+    keycloakRealm: process.env.KEYCLOAK_REALM || 'mediterranean',
+    keycloakClientId: process.env.KEYCLOAK_CLIENT_ID || 'med-digital-frontend',
     backendUrl: process.env.BACKEND_URL || 'http://localhost:8081'
   });
 });

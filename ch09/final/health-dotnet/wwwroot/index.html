@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mediterranean Health</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <style>
+      :root {
+        --health-teal: #0D7377;
+        --health-teal-dark: #095456;
+        --health-light: #E8F4F5;
+        --health-accent: #2DBCBF;
+        --health-dark: #1A2332;
+        --health-white: #FAFCFC;
+      }
+      body { background-color: var(--health-white); }
+      .navbar-health { background-color: var(--health-dark); }
+      .navbar-health .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-size: 1.3rem;
+        color: #fff;
+      }
+      .navbar-health .navbar-brand i { color: var(--health-accent); }
+      .hero-health {
+        background: linear-gradient(135deg, var(--health-teal) 0%, var(--health-teal-dark) 60%, var(--health-dark) 100%);
+        color: #fff;
+        padding: 32px 0;
+      }
+      .hero-health h1 { font-weight: 700; font-size: 1.5rem; }
+      .section-card {
+        border: 1px solid #d8e8e9;
+        border-radius: 8px;
+        background: #fff;
+        transition: box-shadow 0.2s;
+      }
+      .section-card:hover { box-shadow: 0 2px 12px rgba(13,115,119,0.12); }
+      .section-card .card-header {
+        background-color: var(--health-light);
+        border-bottom: 2px solid var(--health-accent);
+        font-weight: 600;
+        color: var(--health-teal-dark);
+      }
+      .btn-health {
+        background-color: var(--health-teal);
+        color: #fff;
+        border: none;
+        font-weight: 600;
+      }
+      .btn-health:hover { background-color: var(--health-teal-dark); color: #fff; }
+      .table-health thead { background-color: var(--health-light); }
+      .badge-confirmed { background-color: #198754; }
+      .badge-pending { background-color: #ffc107; color: #333; }
+      .user-greeting { color: var(--health-accent); font-weight: 600; }
+      #loginSection .btn { min-width: 160px; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-health navbar-expand px-4">
+      <span class="navbar-brand"><i class="bi bi-heart-pulse me-2"></i>Mediterranean Health</span>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span id="greeting" class="user-greeting d-none"></span>
+        <a id="loginBtn" href="/login" class="btn btn-outline-light px-4">Login</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline-light d-none" onclick="location.href='/logout'">Logout</button>
+      </div>
+    </nav>
+
+    <div class="hero-health">
+      <div class="container">
+        <h1><i class="bi bi-hospital me-2"></i>Clinical Portal</h1>
+        <p class="mb-0 opacity-75">Patient management, appointments and medical records</p>
+      </div>
+    </div>
+
+    <div class="container my-4">
+      <div id="welcomeSection" class="text-center py-5">
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <div class="mb-4" style="font-size: 5rem; color: var(--health-accent); opacity: 0.6;">
+              <i class="bi bi-shield-plus"></i>
+            </div>
+            <h3 style="color: var(--health-teal-dark);">Secure Clinical Environment</h3>
+            <p class="text-muted mb-4">Access patient records, manage appointments and coordinate staff schedules in a protected environment.</p>
+            <div class="row g-4 justify-content-center mt-3">
+              <div class="col-auto">
+                <div class="text-center px-4">
+                  <i class="bi bi-file-earmark-medical" style="font-size: 2.5rem; color: var(--health-teal);"></i>
+                  <p class="mt-2 mb-0 small text-muted">Medical Records</p>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="text-center px-4">
+                  <i class="bi bi-calendar2-heart" style="font-size: 2.5rem; color: var(--health-teal);"></i>
+                  <p class="mt-2 mb-0 small text-muted">Appointments</p>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="text-center px-4">
+                  <i class="bi bi-people" style="font-size: 2.5rem; color: var(--health-teal);"></i>
+                  <p class="mt-2 mb-0 small text-muted">Staff Schedules</p>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="text-center px-4">
+                  <i class="bi bi-lock-fill" style="font-size: 2.5rem; color: var(--health-teal);"></i>
+                  <p class="mt-2 mb-0 small text-muted">Role-Based Access</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardSection" class="d-none">
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="section-card card h-100">
+              <div class="card-header"><i class="bi bi-calendar-check me-2"></i>Appointments</div>
+              <div class="card-body">
+                <button class="btn btn-health btn-sm w-100" onclick="loadSection('appointments')">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Load Appointments
+                </button>
+                <div id="appointmentsData" class="mt-3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="section-card card h-100">
+              <div class="card-header"><i class="bi bi-file-earmark-medical me-2"></i>Medical Records</div>
+              <div class="card-body">
+                <button class="btn btn-health btn-sm w-100" onclick="loadSection('medical-records')">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Load Records
+                </button>
+                <div id="medical-recordsData" class="mt-3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="section-card card h-100">
+              <div class="card-header"><i class="bi bi-people me-2"></i>Staff Schedules</div>
+              <div class="card-body">
+                <button class="btn btn-health btn-sm w-100" onclick="loadSection('staff-schedules')">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Load Schedules
+                </button>
+                <div id="staff-schedulesData" class="mt-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      async function checkAuth() {
+        try {
+          const resp = await fetch('/dashboard');
+          if (resp.ok) {
+            const data = await resp.json();
+            document.getElementById('greeting').textContent = data.message;
+            document.getElementById('greeting').classList.remove('d-none');
+            document.getElementById('loginBtn').classList.add('d-none');
+            document.getElementById('logoutBtn').classList.remove('d-none');
+            document.getElementById('dashboardSection').classList.remove('d-none');
+            document.getElementById('welcomeSection').classList.add('d-none');
+          }
+        } catch {}
+      }
+
+      async function loadSection(section) {
+        const container = document.getElementById(section + 'Data');
+        try {
+          const resp = await fetch('/' + section);
+          if (resp.status === 403) {
+            container.innerHTML = '<div class="alert alert-danger py-2"><i class="bi bi-shield-x me-1"></i>Access denied. You do not have the required role.</div>';
+            return;
+          }
+          if (!resp.ok) {
+            container.innerHTML = '<div class="alert alert-warning py-2">Error: HTTP ' + resp.status + '</div>';
+            return;
+          }
+          const data = await resp.json();
+          if (section === 'appointments') {
+            container.innerHTML = renderAppointments(data.data);
+          } else if (section === 'medical-records') {
+            container.innerHTML = renderRecords(data.data);
+          } else if (section === 'staff-schedules') {
+            container.innerHTML = renderSchedules(data.data);
+          }
+        } catch (e) {
+          container.innerHTML = '<div class="alert alert-warning py-2">Failed to load</div>';
+        }
+      }
+
+      function renderAppointments(items) {
+        return '<table class="table table-sm table-health"><thead><tr><th>ID</th><th>Patient</th><th>Time</th><th>Status</th></tr></thead><tbody>'
+          + items.map(i => '<tr><td>' + i.id + '</td><td>' + i.patient + '</td><td>' + i.time + '</td><td><span class="badge badge-' + i.status.toLowerCase() + '">' + i.status + '</span></td></tr>').join('')
+          + '</tbody></table>';
+      }
+
+      function renderRecords(items) {
+        return '<table class="table table-sm table-health"><thead><tr><th>ID</th><th>Patient</th><th>Type</th><th>Date</th></tr></thead><tbody>'
+          + items.map(i => '<tr><td>' + i.id + '</td><td>' + i.patient + '</td><td>' + i.type + '</td><td>' + i.date + '</td></tr>').join('')
+          + '</tbody></table>';
+      }
+
+      function renderSchedules(items) {
+        return '<table class="table table-sm table-health"><thead><tr><th>Name</th><th>Shift</th><th>Department</th></tr></thead><tbody>'
+          + items.map(i => '<tr><td>' + i.name + '</td><td>' + i.shift + '</td><td>' + i.department + '</td></tr>').join('')
+          + '</tbody></table>';
+      }
+
+      checkAuth();
+    </script>
+  </body>
+</html>

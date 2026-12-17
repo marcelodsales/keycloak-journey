@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgresql-keycloak
+  namespace: mediterranean-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgresql-keycloak
+  serviceName: postgresql-keycloak
+  template:
+    metadata:
+      labels:
+        app: postgresql-keycloak
+    spec:
+      containers:
+        - name: postgresql
+          image: docker.io/library/postgres:18
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-secret
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-secret
+                  key: password
+            - name: POSTGRES_DB
+              value: keycloak
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgresql-keycloak

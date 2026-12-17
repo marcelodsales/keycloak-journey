@@ -20,16 +20,30 @@ spec:
           ports:
             - containerPort: 8081
           env:
-            - name: KEYCLOAK_URL
-              value: "https://keycloak-dev.mediterranean.com"
-            - name: KEYCLOAK_REALM
-              value: "mediterranean"
-            - name: KEYCLOAK_CLIENT_ID
+            - name: QUARKUS_OIDC_AUTH_SERVER_URL
+              value: "https://keycloak-dev.mediterranean.com/realms/mediterranean"
+            - name: QUARKUS_OIDC_CLIENT_ID
               value: "med-digital-backend"
-            - name: KEYCLOAK_CLIENT_SECRET
+            - name: QUARKUS_OIDC_CREDENTIALS_SECRET
               value: "med-digital-backend-secret"
-            - name: CORS_ORIGINS
+            - name: QUARKUS_OIDC_TOKEN_AUDIENCE
+              value: "med-digital-backend"
+            - name: QUARKUS_HTTP_CORS_ORIGINS
               value: "https://digital-dev.mediterranean.com"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Djava.net.preferIPv4Stack=true"
+            - name: QUARKUS_OIDC_TLS_TLS_CONFIGURATION_NAME
+              value: "kc"
+            - name: QUARKUS_TLS__KC__TRUST_STORE_PEM_CERTS
+              value: "/etc/ssl/ca/corporate-ca.pem"
+          volumeMounts:
+            - name: ca-secret
+              mountPath: /etc/ssl/ca
+              readOnly: true
+      volumes:
+        - name: ca-secret
+          secret:
+            secretName: corporate-ca-pem
 ---
 apiVersion: v1
 kind: Service

@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: samba-ad-init
+  namespace: active-directory
+data:
+  populate-directory.sh: |
+    #!/bin/sh
+    set -e
+
+    # Configure TLS with cert-manager certificates
+    if [ -f /etc/samba/tls/tls.crt ]; then
+      mkdir -p /var/lib/samba/private/tls
+      cp /etc/samba/tls/tls.crt /var/lib/samba/private/tls/cert.pem
+      cp /etc/samba/tls/tls.key /var/lib/samba/private/tls/key.pem
+      cp /etc/samba/tls/ca.crt /var/lib/samba/private/tls/ca.pem
+      chmod 600 /var/lib/samba/private/tls/key.pem
+      sed -i '/^\[global\]/a\\ttls enabled  = yes\n\ttls certfile = /var/lib/samba/private/tls/cert.pem\n\ttls keyfile  = /var/lib/samba/private/tls/key.pem\n\ttls cafile   = /var/lib/samba/private/tls/ca.pem' /etc/samba/smb.conf
+    fi
+
+    BASE_DN="DC=mediterranean,DC=internal"
+    USER_PASS="password123"
+    SVC_PASS="s3cur3P@ss"
+
+    if samba-tool user list 2>/dev/null | grep -q "keycloak-svc"; then
+      echo "Directory already populated. Skipping."
+      exit 0
+    fi
+
+    echo "Creating OUs..."
+    samba-tool ou create "OU=Users,$BASE_DN"
+    samba-tool ou create "OU=Groups,$BASE_DN"
+    samba-tool ou create "OU=ServiceAccounts,$BASE_DN"
+
+    echo "Creating service account..."
+    samba-tool user create keycloak-svc "$SVC_PASS" \
+      --mail-address=keycloak-svc@mediterranean.internal \
+      --userou="OU=ServiceAccounts"
+
+    echo "Creating groups..."
+    samba-tool group add Finance --groupou="OU=Groups"
+    samba-tool group add Engineering --groupou="OU=Groups"
+    samba-tool group add Operations --groupou="OU=Groups"
+    samba-tool group add Executives --groupou="OU=Groups"
+    samba-tool group add HumanResources --groupou="OU=Groups"
+    samba-tool group add Legal --groupou="OU=Groups"
+
+    echo "Creating users..."
+    create_user() {
+      local username="$1" first="$2" last="$3" group="$4"
+      samba-tool user create "$username" "$USER_PASS" \
+        --given-name="$first" --surname="$last" \
+        --mail-address="${username}@mediterranean.internal" \
+        --userou="OU=Users"
+      samba-tool group addmembers "$group" "$username"
+    }
+
+    create_user marco.benedetti Marco Benedetti Finance
+    create_user testuser.finance Test FinanceUser Finance
+    create_user elena.marchetti Elena Marchetti Finance
+    create_user paolo.conti Paolo Conti Engineering
+    create_user alessia.romano Alessia Romano Operations
+    create_user matteo.esposito Matteo Esposito Operations
+    create_user chiara.moretti Chiara Moretti HumanResources
+    create_user luca.fontana Luca Fontana Engineering
+    create_user francesca.gallo Francesca Gallo Finance
+    create_user andrea.pellegrini Andrea Pellegrini Operations
+    create_user valentina.costa Valentina Costa HumanResources
+    create_user giorgio.bianchi Giorgio Bianchi Engineering
+    create_user silvia.martini Silvia Martini Legal
+    create_user lorenzo.greco Lorenzo Greco Finance
+    create_user giulia.ferri Giulia Ferri Operations
+    create_user davide.serra Davide Serra Engineering
+
+    echo "Directory populated. $(samba-tool user list | wc -l) users total."

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: samba-ad
+  namespace: active-directory
+  labels:
+    app: samba-ad
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: samba-ad
+  template:
+    metadata:
+      labels:
+        app: samba-ad
+    spec:
+      containers:
+        - name: samba-ad
+          image: docker.io/smblds/smblds:latest
+          env:
+            - name: REALM
+              value: "MEDITERRANEAN.INTERNAL"
+            - name: DOMAIN
+              value: "MEDITERRANEAN"
+            - name: ADMINPASS
+              valueFrom:
+                secretKeyRef:
+                  name: samba-ad-credentials
+                  key: admin-password
+            - name: INSECURE_LDAP
+              value: "true"
+            - name: INSECURE_PASSWORDSETTINGS
+              value: "true"
+          ports:
+            - name: ldap
+              containerPort: 389
+              protocol: TCP
+            - name: ldaps
+              containerPort: 636
+              protocol: TCP
+          volumeMounts:
+            - name: init-script
+              mountPath: /entrypoint.d
+              readOnly: true
+            - name: tls-certs
+              mountPath: /etc/samba/tls
+              readOnly: true
+          readinessProbe:
+            exec:
+              command:
+                - ldapsearch
+                - "-H"
+                - "ldap://localhost:389"
+                - "-x"
+                - "-b"
+                - ""
+                - "-s"
+                - "base"
+                - "namingContexts"
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+      volumes:
+        - name: init-script
+          configMap:
+            name: samba-ad-init
+            defaultMode: 0755
+        - name: tls-certs
+          secret:
+            secretName: samba-ad-tls
