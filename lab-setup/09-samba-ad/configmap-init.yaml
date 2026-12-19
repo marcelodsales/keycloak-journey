@@ -57,6 +57,7 @@ data:
 
     create_user marco.benedetti Marco Benedetti Finance
     create_user testuser.finance Test FinanceUser Finance
+    create_user testuser.corporate Test CorporateUser Operations
     create_user elena.marchetti Elena Marchetti Finance
     create_user paolo.conti Paolo Conti Engineering
     create_user alessia.romano Alessia Romano Operations
