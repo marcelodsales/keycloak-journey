@@ -1,0 +1,39 @@
+# Healthcare Federation Identity Provider
+#
+# Simulates an external OIDC identity provider for the healthcare sector.
+# Used to validate the Identity Brokering scenario in ch09.
+#
+# Before starting, generate a self-signed TLS certificate:
+#
+#   mkdir -p certs
+#   openssl req -x509 -newkey rsa:2048 -nodes \
+#     -keyout certs/tls.key -out certs/tls.crt \
+#     -days 365 -subj "/CN=idp.healthcarefederation.eu" \
+#     -addext "subjectAltName=DNS:idp.healthcarefederation.eu"
+#
+# Then start the service:
+#
+#   podman compose up -d
+#
+# Discovery endpoint:
+#   https://idp.healthcarefederation.eu:8443/realms/healthcare/.well-known/openid-configuration
+#
+# Admin Console:
+#   https://idp.healthcarefederation.eu:8443/admin/
+#   Credentials: admin / s3cur3P@ss
+
+services:
+  healthcare-idp:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: s3cur3P@ss
+      KC_HOSTNAME: idp.healthcarefederation.eu
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/certs/tls.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/certs/tls.key
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./certs:/opt/keycloak/certs:ro
+      - ./healthcare-realm.json:/opt/keycloak/data/import/healthcare-realm.json:ro

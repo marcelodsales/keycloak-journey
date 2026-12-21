@@ -161,6 +161,7 @@
           const resp = await fetch('/dashboard');
           if (resp.ok) {
             const data = await resp.json();
+            if (!data.authenticated) return;
             document.getElementById('greeting').textContent = data.message;
             document.getElementById('greeting').classList.remove('d-none');
             document.getElementById('loginBtn').classList.add('d-none');

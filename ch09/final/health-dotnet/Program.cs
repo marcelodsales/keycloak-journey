@@ -51,7 +51,6 @@ builder.Services.AddAuthorizationBuilder()
 
 var app = builder.Build();
 
-
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -69,9 +68,11 @@ app.MapGet("/logout", async (HttpContext ctx) =>
 
 app.MapGet("/dashboard", (HttpContext ctx) =>
 {
+    if (ctx.User.Identity?.IsAuthenticated != true)
+        return Results.Ok(new { authenticated = false });
     var name = ctx.User.Identity?.Name ?? "Unknown";
-    return Results.Ok(new { message = $"Welcome, {name}", section = "Dashboard" });
-}).RequireAuthorization();
+    return Results.Ok(new { authenticated = true, message = $"Welcome, {name}", section = "Dashboard" });
+});
 
 app.MapGet("/appointments", (HttpContext ctx) =>
 {

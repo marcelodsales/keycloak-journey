@@ -1,0 +1,113 @@
+{
+  "realm": "healthcare",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": true,
+  "clients": [
+    {
+      "clientId": "mediterranean-broker",
+      "name": "Mediterranean Holdings Keycloak",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "mediterranean-broker-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "https://keycloak-dev.mediterranean.com/realms/mediterranean/broker/healthcare-federation/endpoint",
+        "https://keycloak.mediterranean.com/realms/mediterranean/broker/healthcare-federation/endpoint",
+        "http://localhost:8080/realms/mediterranean/broker/healthcare-federation/endpoint"
+      ],
+      "webOrigins": ["+"],
+      "protocolMappers": [
+        {
+          "name": "professional-registration",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "professional_registration",
+            "claim.name": "professional_registration",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "specialty",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "specialty",
+            "claim.name": "specialty",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "drgiuseppe",
+      "email": "giuseppe.romano@hospitalsantanna.eu",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Giuseppe",
+      "lastName": "Romano",
+      "attributes": {
+        "professional_registration": ["MED-12345"],
+        "specialty": ["Cardiology"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "drmaria",
+      "email": "maria.santos@hospitalregional.eu",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Maria",
+      "lastName": "Santos",
+      "attributes": {
+        "professional_registration": ["MED-67890"],
+        "specialty": ["Pediatrics"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "nurseanna",
+      "email": "anna.costa@clinicamediterranea.eu",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Anna",
+      "lastName": "Costa",
+      "attributes": {
+        "professional_registration": ["NUR-11111"],
+        "specialty": ["Emergency"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
