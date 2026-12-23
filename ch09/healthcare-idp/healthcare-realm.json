@@ -20,6 +20,11 @@
         "https://keycloak.mediterranean.com/realms/mediterranean/broker/healthcare-federation/endpoint",
         "http://localhost:8080/realms/mediterranean/broker/healthcare-federation/endpoint"
       ],
+      "postLogoutRedirectUris": [
+        "https://keycloak-dev.mediterranean.com/*",
+        "https://keycloak.mediterranean.com/*",
+        "http://localhost:8080/*"
+      ],
       "webOrigins": ["+"],
       "protocolMappers": [
         {

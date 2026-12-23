@@ -65,6 +65,7 @@
       <div class="ms-auto d-flex align-items-center gap-3">
         <span id="greeting" class="user-greeting d-none"></span>
         <a id="loginBtn" href="/login" class="btn btn-outline-light px-4">Login</a>
+        <button id="userinfoBtn" class="btn btn-sm btn-outline-info d-none" onclick="showUserInfo()">User Info</button>
         <button id="logoutBtn" class="btn btn-sm btn-outline-light d-none" onclick="location.href='/logout'">Logout</button>
       </div>
     </nav>
@@ -154,6 +155,20 @@
       </div>
     </div>
 
+    <div class="modal fade" id="userinfoModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--health-dark); color: #e0e0e0;">
+          <div class="modal-header border-bottom border-secondary">
+            <h5 class="modal-title"><i class="bi bi-person-badge me-2"></i>User Claims</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <pre id="userinfoContent" style="font-size: 0.85rem; white-space: pre-wrap; color: #c8e6c9;"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
       async function checkAuth() {
@@ -165,6 +180,7 @@
             document.getElementById('greeting').textContent = data.message;
             document.getElementById('greeting').classList.remove('d-none');
             document.getElementById('loginBtn').classList.add('d-none');
+            document.getElementById('userinfoBtn').classList.remove('d-none');
             document.getElementById('logoutBtn').classList.remove('d-none');
             document.getElementById('dashboardSection').classList.remove('d-none');
             document.getElementById('welcomeSection').classList.add('d-none');
@@ -213,6 +229,18 @@
         return '<table class="table table-sm table-health"><thead><tr><th>Name</th><th>Shift</th><th>Department</th></tr></thead><tbody>'
           + items.map(i => '<tr><td>' + i.name + '</td><td>' + i.shift + '</td><td>' + i.department + '</td></tr>').join('')
           + '</tbody></table>';
+      }
+
+      async function showUserInfo() {
+        try {
+          const resp = await fetch('/api/userinfo');
+          const data = await resp.json();
+          document.getElementById('userinfoContent').textContent = JSON.stringify(data, null, 2);
+          new bootstrap.Modal(document.getElementById('userinfoModal')).show();
+        } catch (e) {
+          document.getElementById('userinfoContent').textContent = 'Failed to load user info';
+          new bootstrap.Modal(document.getElementById('userinfoModal')).show();
+        }
       }
 
       checkAuth();

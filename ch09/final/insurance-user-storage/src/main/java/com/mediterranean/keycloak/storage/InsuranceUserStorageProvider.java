@@ -9,6 +9,9 @@ import org.keycloak.models.UserModel;
 import org.keycloak.models.credential.PasswordCredentialModel;
 import org.keycloak.storage.UserStorageProvider;
 import org.keycloak.storage.user.UserLookupProvider;
+import org.keycloak.storage.StorageId;
+import org.keycloak.storage.DatastoreProvider;
+import org.keycloak.storage.datastore.DefaultDatastoreProvider;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -35,12 +38,11 @@ public class InsuranceUserStorageProvider
             PreparedStatement stmt = conn.prepareStatement(
                 "SELECT id, policy_number, full_name, email, status "
                 + "FROM policyholders "
-                + "WHERE policy_number = ? AND status = 'ACTIVE'");
+                + "WHERE UPPER(policy_number) = UPPER(?) AND status = 'ACTIVE'");
             stmt.setString(1, username);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                return new InsuranceUserAdapter(
-                    session, realm, model, rs);
+                return importUser(realm, rs);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -48,28 +50,31 @@ public class InsuranceUserStorageProvider
         return null;
     }
 
-    @Override
-    public UserModel getUserByEmail(RealmModel realm, String email) {
-        try (Connection conn = getConnection()) {
-            PreparedStatement stmt = conn.prepareStatement(
-                "SELECT id, policy_number, full_name, email, status "
-                + "FROM policyholders "
-                + "WHERE email = ? AND status = 'ACTIVE'");
-            stmt.setString(1, email);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return new InsuranceUserAdapter(
-                    session, realm, model, rs);
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return null;
-    }
+    private UserModel importUser(RealmModel realm, ResultSet rs) throws SQLException {
+        String policyNumber = rs.getString("policy_number");
+        String email = rs.getString("email");
+        String fullName = rs.getString("full_name");
 
-    @Override
-    public UserModel getUserById(RealmModel realm, String id) {
-        return null;
+        String firstName = null;
+        String lastName = null;
+        if (fullName != null && fullName.contains(" ")) {
+            firstName = fullName.substring(0, fullName.indexOf(" "));
+            lastName = fullName.substring(fullName.indexOf(" ") + 1);
+        } else {
+            firstName = fullName;
+        }
+
+        UserModel local = ((DefaultDatastoreProvider) session.getProvider(DatastoreProvider.class)).userLocalStorage().getUserByUsername(realm, policyNumber.toLowerCase());
+        if (local == null) {
+            local = ((DefaultDatastoreProvider) session.getProvider(DatastoreProvider.class)).userLocalStorage().addUser(realm, policyNumber.toLowerCase());
+            local.setFederationLink(model.getId());
+        }
+        local.setEmail(email);
+        local.setEmailVerified(true);
+        local.setFirstName(firstName);
+        local.setLastName(lastName);
+        local.setEnabled(true);
+        return local;
     }
 
     @Override
@@ -79,7 +84,7 @@ public class InsuranceUserStorageProvider
         try (Connection conn = getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(
                 "SELECT pin_hash FROM policyholders "
-                + "WHERE policy_number = ?");
+                + "WHERE UPPER(policy_number) = UPPER(?)");
             stmt.setString(1, user.getUsername());
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
@@ -90,6 +95,30 @@ public class InsuranceUserStorageProvider
             throw new RuntimeException(e);
         }
         return false;
+    }
+
+    @Override
+    public UserModel getUserByEmail(RealmModel realm, String email) {
+        try (Connection conn = getConnection()) {
+            PreparedStatement stmt = conn.prepareStatement(
+                "SELECT id, policy_number, full_name, email, status "
+                + "FROM policyholders "
+                + "WHERE UPPER(email) = UPPER(?) AND status = 'ACTIVE'");
+            stmt.setString(1, email);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return importUser(realm, rs);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
+
+    @Override
+    public UserModel getUserById(RealmModel realm, String id) {
+        StorageId storageId = new StorageId(id);
+        return getUserByUsername(realm, storageId.getExternalId());
     }
 
     @Override
@@ -108,8 +137,9 @@ public class InsuranceUserStorageProvider
     }
 
     private Connection getConnection() throws SQLException {
-        String jdbcUrl = model.get("jdbcUrl",
-            "jdbc:postgresql://insurance-db:5432/policyholders");
-        return DriverManager.getConnection(jdbcUrl, "insurance", "insurance");
+        String jdbcUrl = model.get("jdbcUrl");
+        String dbUser = model.get("dbUser");
+        String dbPassword = model.get("dbPassword");
+        return DriverManager.getConnection(jdbcUrl, dbUser, dbPassword);
     }
 }

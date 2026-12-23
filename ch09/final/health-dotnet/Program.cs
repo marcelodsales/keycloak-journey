@@ -36,6 +36,12 @@ builder.Services.AddAuthentication(options =>
     {
         ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
     };
+    options.Events.OnRedirectToIdentityProviderForSignOut = async context =>
+    {
+        var idToken = await context.HttpContext.GetTokenAsync("id_token");
+        if (idToken != null)
+            context.ProtocolMessage.IdTokenHint = idToken;
+    };
 });
 
 builder.Services.AddTransient<IClaimsTransformation, KeycloakClaimsTransformation>();
@@ -65,6 +71,31 @@ app.MapGet("/logout", async (HttpContext ctx) =>
     await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
     await ctx.SignOutAsync(OpenIdConnectDefaults.AuthenticationScheme);
 });
+
+app.MapGet("/api/userinfo", (HttpContext ctx) =>
+{
+    if (ctx.User.Identity?.IsAuthenticated != true)
+        return Results.Unauthorized();
+
+    object parseValue(string val)
+    {
+        if (val.StartsWith('{') || val.StartsWith('['))
+        {
+            try { return System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(val); }
+            catch { return val; }
+        }
+        return val;
+    }
+
+    var claims = ctx.User.Claims
+        .GroupBy(c => c.Type)
+        .ToDictionary(
+            g => g.Key,
+            g => g.Count() == 1
+                ? parseValue(g.First().Value)
+                : (object)g.Select(c => c.Value).ToArray());
+    return Results.Ok(claims);
+}).RequireAuthorization();
 
 app.MapGet("/dashboard", (HttpContext ctx) =>
 {

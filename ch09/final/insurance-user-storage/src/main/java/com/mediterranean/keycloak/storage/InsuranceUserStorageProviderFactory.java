@@ -27,8 +27,14 @@ public class InsuranceUserStorageProviderFactory
     public List<ProviderConfigProperty> getConfigProperties() {
         return List.of(
             new ProviderConfigProperty("jdbcUrl", "JDBC URL",
-                "jdbc:postgresql://insurance-db:5432/policyholders",
-                ProviderConfigProperty.STRING_TYPE, null)
+                "JDBC connection URL for the policyholders database",
+                ProviderConfigProperty.STRING_TYPE, null),
+            new ProviderConfigProperty("dbUser", "Database User",
+                "Username for the database connection",
+                ProviderConfigProperty.STRING_TYPE, null),
+            new ProviderConfigProperty("dbPassword", "Database Password",
+                "Password for the database connection",
+                ProviderConfigProperty.PASSWORD, null)
         );
     }
 }

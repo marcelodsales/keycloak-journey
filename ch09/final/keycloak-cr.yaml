@@ -5,6 +5,7 @@ metadata:
   namespace: mediterranean-dev
 spec:
   instances: 1
+  startOptimized: false
   db:
     vendor: postgres
     host: postgresql-keycloak.mediterranean-dev.svc.cluster.local
@@ -26,6 +27,19 @@ spec:
     corporate-ca:
       secret:
         name: corporate-ca-pem
+  unsupported:
+    podTemplate:
+      spec:
+        containers:
+          - volumeMounts:
+              - name: insurance-spi
+                mountPath: /opt/keycloak/providers/insurance-user-storage-1.0.0.jar
+                subPath: insurance-user-storage-1.0.0.jar
+                readOnly: true
+        volumes:
+          - name: insurance-spi
+            configMap:
+              name: insurance-user-storage
   additionalOptions:
     - name: metrics-enabled
       value: "true"

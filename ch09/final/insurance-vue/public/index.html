@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mediterranean Insurance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ins-blue: #1B3A5C;
+      --ins-blue-dark: #0F2440;
+      --ins-gold: #C9A84C;
+      --ins-light: #F4F1EB;
+      --ins-dark: #1A1F2B;
+      --ins-white: #FAFAF8;
+    }
+    body { background-color: var(--ins-white); }
+    .navbar-ins { background-color: var(--ins-dark); }
+    .navbar-ins .navbar-brand { font-weight: 700; letter-spacing: 1px; font-size: 1.3rem; color: #fff; }
+    .navbar-ins .navbar-brand i { color: var(--ins-gold); }
+    .hero-ins {
+      background: linear-gradient(135deg, var(--ins-blue) 0%, var(--ins-blue-dark) 60%, var(--ins-dark) 100%);
+      color: #fff; padding: 32px 0;
+    }
+    .hero-ins h1 { font-weight: 700; font-size: 1.5rem; }
+    .section-card { border: 1px solid #d8dce0; border-radius: 8px; background: #fff; transition: box-shadow 0.2s; }
+    .section-card:hover { box-shadow: 0 2px 12px rgba(27,58,92,0.12); }
+    .section-card .card-header {
+      background-color: var(--ins-light); border-bottom: 2px solid var(--ins-gold);
+      font-weight: 600; color: var(--ins-blue-dark);
+    }
+    .btn-ins { background-color: var(--ins-blue); color: #fff; border: none; font-weight: 600; }
+    .btn-ins:hover { background-color: var(--ins-blue-dark); color: #fff; }
+    .table-ins thead { background-color: var(--ins-light); }
+    .badge-active { background-color: #198754; }
+    .badge-open { background-color: #0d6efd; }
+    .badge-approved { background-color: #198754; }
+    .badge-under_review { background-color: #ffc107; color: #333; }
+    .badge-suspended { background-color: #dc3545; }
+    .user-greeting { color: var(--ins-gold); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-ins navbar-expand px-4">
+    <span class="navbar-brand"><i class="bi bi-shield-check me-2"></i>Mediterranean Insurance</span>
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <span id="greeting" class="user-greeting d-none"></span>
+      <button id="userinfoBtn" class="btn btn-sm btn-outline-info d-none">User Info</button>
+      <button id="loginBtn" class="btn btn-outline-light px-4">Login</button>
+      <button id="logoutBtn" class="btn btn-sm btn-outline-light d-none">Logout</button>
+    </div>
+  </nav>
+
+  <div class="hero-ins">
+    <div class="container">
+      <h1><i class="bi bi-file-earmark-text me-2"></i>Policyholder Portal</h1>
+      <p class="mb-0 opacity-75">View your policies, track claims, and manage your insurance</p>
+    </div>
+  </div>
+
+  <div class="container my-4">
+    <div id="welcomeSection" class="text-center py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="mb-4" style="font-size: 5rem; color: var(--ins-gold); opacity: 0.6;">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+          <h3 style="color: var(--ins-blue-dark);">Secure Policyholder Access</h3>
+          <p class="text-muted mb-4">Sign in with your policy number and PIN to view your policies and track claims.</p>
+          <div class="row g-4 justify-content-center mt-3">
+            <div class="col-auto">
+              <div class="text-center px-4">
+                <i class="bi bi-file-earmark-text" style="font-size: 2.5rem; color: var(--ins-blue);"></i>
+                <p class="mt-2 mb-0 small text-muted">Policies</p>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="text-center px-4">
+                <i class="bi bi-clipboard-check" style="font-size: 2.5rem; color: var(--ins-blue);"></i>
+                <p class="mt-2 mb-0 small text-muted">Claims</p>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="text-center px-4">
+                <i class="bi bi-lock-fill" style="font-size: 2.5rem; color: var(--ins-blue);"></i>
+                <p class="mt-2 mb-0 small text-muted">Secure Access</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboardSection" class="d-none">
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="section-card card h-100">
+            <div class="card-header"><i class="bi bi-file-earmark-text me-2"></i>My Policies</div>
+            <div class="card-body">
+              <button id="loadPoliciesBtn" class="btn btn-ins btn-sm w-100">
+                <i class="bi bi-arrow-clockwise me-1"></i>Load Policies
+              </button>
+              <div id="policiesData" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="section-card card h-100">
+            <div class="card-header"><i class="bi bi-clipboard-check me-2"></i>My Claims</div>
+            <div class="card-body">
+              <button id="loadClaimsBtn" class="btn btn-ins btn-sm w-100">
+                <i class="bi bi-arrow-clockwise me-1"></i>Load Claims
+              </button>
+              <div id="claimsData" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="userinfoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content" style="background: var(--ins-dark); color: #e0e0e0;">
+        <div class="modal-header border-bottom border-secondary">
+          <h5 class="modal-title"><i class="bi bi-person-badge me-2"></i>User Claims</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <pre id="userinfoContent" style="font-size: 0.85rem; white-space: pre-wrap; color: #c8e6c9;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
