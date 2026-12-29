@@ -7,7 +7,7 @@
   "registrationAllowed": false,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
-  "resetPasswordAllowed": false,
+  "resetPasswordAllowed": true,
   "editUsernameAllowed": false,
   "bruteForceProtected": false,
   "verifyEmail": false,
@@ -682,11 +682,21 @@
               "providerId": "user-attribute-ldap-mapper",
               "subComponents": {},
               "config": {
-                "ldap.attribute": ["sAMAccountName"],
-                "is.mandatory.in.ldap": ["true"],
-                "read.only": ["true"],
-                "always.read.value.from.ldap": ["true"],
-                "user.model.attribute": ["username"]
+                "ldap.attribute": [
+                  "sAMAccountName"
+                ],
+                "is.mandatory.in.ldap": [
+                  "true"
+                ],
+                "read.only": [
+                  "true"
+                ],
+                "always.read.value.from.ldap": [
+                  "true"
+                ],
+                "user.model.attribute": [
+                  "username"
+                ]
               }
             },
             {
@@ -694,11 +704,21 @@
               "providerId": "user-attribute-ldap-mapper",
               "subComponents": {},
               "config": {
-                "ldap.attribute": ["mail"],
-                "is.mandatory.in.ldap": ["false"],
-                "read.only": ["true"],
-                "always.read.value.from.ldap": ["true"],
-                "user.model.attribute": ["email"]
+                "ldap.attribute": [
+                  "mail"
+                ],
+                "is.mandatory.in.ldap": [
+                  "false"
+                ],
+                "read.only": [
+                  "true"
+                ],
+                "always.read.value.from.ldap": [
+                  "true"
+                ],
+                "user.model.attribute": [
+                  "email"
+                ]
               }
             },
             {
@@ -706,11 +726,21 @@
               "providerId": "user-attribute-ldap-mapper",
               "subComponents": {},
               "config": {
-                "ldap.attribute": ["givenName"],
-                "is.mandatory.in.ldap": ["true"],
-                "read.only": ["true"],
-                "always.read.value.from.ldap": ["true"],
-                "user.model.attribute": ["firstName"]
+                "ldap.attribute": [
+                  "givenName"
+                ],
+                "is.mandatory.in.ldap": [
+                  "true"
+                ],
+                "read.only": [
+                  "true"
+                ],
+                "always.read.value.from.ldap": [
+                  "true"
+                ],
+                "user.model.attribute": [
+                  "firstName"
+                ]
               }
             },
             {
@@ -718,11 +748,21 @@
               "providerId": "user-attribute-ldap-mapper",
               "subComponents": {},
               "config": {
-                "ldap.attribute": ["sn"],
-                "is.mandatory.in.ldap": ["true"],
-                "read.only": ["true"],
-                "always.read.value.from.ldap": ["true"],
-                "user.model.attribute": ["lastName"]
+                "ldap.attribute": [
+                  "sn"
+                ],
+                "is.mandatory.in.ldap": [
+                  "true"
+                ],
+                "read.only": [
+                  "true"
+                ],
+                "always.read.value.from.ldap": [
+                  "true"
+                ],
+                "user.model.attribute": [
+                  "lastName"
+                ]
               }
             },
             {
@@ -736,16 +776,36 @@
               "providerId": "group-ldap-mapper",
               "subComponents": {},
               "config": {
-                "groups.dn": ["ou=Groups,dc=mediterranean,dc=internal"],
-                "group.name.ldap.attribute": ["cn"],
-                "group.object.classes": ["group"],
-                "preserve.group.inheritance": ["true"],
-                "membership.ldap.attribute": ["member"],
-                "membership.attribute.type": ["DN"],
-                "membership.user.ldap.attribute": ["sAMAccountName"],
-                "mode": ["READ_ONLY"],
-                "user.roles.retrieve.strategy": ["LOAD_GROUPS_BY_MEMBER_ATTRIBUTE"],
-                "drop.non.existing.groups.during.sync": ["false"]
+                "groups.dn": [
+                  "ou=Groups,dc=mediterranean,dc=internal"
+                ],
+                "group.name.ldap.attribute": [
+                  "cn"
+                ],
+                "group.object.classes": [
+                  "group"
+                ],
+                "preserve.group.inheritance": [
+                  "true"
+                ],
+                "membership.ldap.attribute": [
+                  "member"
+                ],
+                "membership.attribute.type": [
+                  "DN"
+                ],
+                "membership.user.ldap.attribute": [
+                  "sAMAccountName"
+                ],
+                "mode": [
+                  "READ_ONLY"
+                ],
+                "user.roles.retrieve.strategy": [
+                  "LOAD_GROUPS_BY_MEMBER_ATTRIBUTE"
+                ],
+                "drop.non.existing.groups.during.sync": [
+                  "false"
+                ]
               }
             },
             {
@@ -753,34 +813,80 @@
               "providerId": "hardcoded-ldap-role-mapper",
               "subComponents": {},
               "config": {
-                "role": ["employee"]
+                "role": [
+                  "employee"
+                ]
               }
             }
           ]
         },
         "config": {
-          "enabled": ["true"],
-          "vendor": ["ad"],
-          "connectionUrl": ["ldaps://ad.mediterranean.internal:636"],
-          "bindDn": ["cn=keycloak-svc,ou=ServiceAccounts,dc=mediterranean,dc=internal"],
-          "bindCredential": ["REPLACE_WITH_BIND_PASSWORD"],
-          "editMode": ["READ_ONLY"],
-          "usersDn": ["ou=Users,dc=mediterranean,dc=internal"],
-          "usernameLDAPAttribute": ["sAMAccountName"],
-          "rdnLDAPAttribute": ["cn"],
-          "uuidLDAPAttribute": ["objectGUID"],
-          "userObjectClasses": ["person, organizationalPerson, user"],
-          "importEnabled": ["true"],
-          "syncRegistrations": ["false"],
-          "authType": ["simple"],
-          "searchScope": ["2"],
-          "pagination": ["true"],
-          "connectionPooling": ["true"],
-          "useTruststoreSpi": ["always"],
-          "fullSyncPeriod": ["86400"],
-          "changedSyncPeriod": ["3600"],
-          "cachePolicy": ["DEFAULT"],
-          "batchSizeForSync": ["1000"]
+          "enabled": [
+            "true"
+          ],
+          "vendor": [
+            "ad"
+          ],
+          "connectionUrl": [
+            "ldaps://ad.mediterranean.internal:636"
+          ],
+          "bindDn": [
+            "cn=keycloak-svc,ou=ServiceAccounts,dc=mediterranean,dc=internal"
+          ],
+          "bindCredential": [
+            "REPLACE_WITH_BIND_PASSWORD"
+          ],
+          "editMode": [
+            "READ_ONLY"
+          ],
+          "usersDn": [
+            "ou=Users,dc=mediterranean,dc=internal"
+          ],
+          "usernameLDAPAttribute": [
+            "sAMAccountName"
+          ],
+          "rdnLDAPAttribute": [
+            "cn"
+          ],
+          "uuidLDAPAttribute": [
+            "objectGUID"
+          ],
+          "userObjectClasses": [
+            "person, organizationalPerson, user"
+          ],
+          "importEnabled": [
+            "true"
+          ],
+          "syncRegistrations": [
+            "false"
+          ],
+          "authType": [
+            "simple"
+          ],
+          "searchScope": [
+            "2"
+          ],
+          "pagination": [
+            "true"
+          ],
+          "connectionPooling": [
+            "true"
+          ],
+          "useTruststoreSpi": [
+            "always"
+          ],
+          "fullSyncPeriod": [
+            "86400"
+          ],
+          "changedSyncPeriod": [
+            "3600"
+          ],
+          "cachePolicy": [
+            "DEFAULT"
+          ],
+          "batchSizeForSync": [
+            "1000"
+          ]
         }
       }
     ]
@@ -809,5 +915,6 @@
   "registrationFlow": "registration",
   "directGrantFlow": "direct grant",
   "resetCredentialsFlow": "reset credentials",
-  "clientAuthenticationFlow": "clients"
+  "clientAuthenticationFlow": "clients",
+  "accountTheme": "mediterranean"
 }
