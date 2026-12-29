@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60">
+  <defs>
+    <linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2A9D8F"/>
+      <stop offset="100%" style="stop-color:#1A5653"/>
+    </linearGradient>
+  </defs>
+  <!-- Health cross icon -->
+  <circle cx="30" cy="30" r="26" fill="url(#healthGrad)"/>
+  <rect x="22" y="14" width="16" height="32" rx="2" fill="#FFFFFF"/>
+  <rect x="14" y="22" width="32" height="16" rx="2" fill="#FFFFFF"/>
+  <!-- Text -->
+  <text x="68" y="28" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1A5653">MEDITERRANEAN</text>
+  <text x="68" y="48" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" letter-spacing="3" fill="#2A9D8F">HEALTH</text>
+</svg>

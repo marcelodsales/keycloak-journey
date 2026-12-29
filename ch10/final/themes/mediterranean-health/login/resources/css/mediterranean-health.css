@@ -1,0 +1,104 @@
+.login-pf body {
+  background:
+    linear-gradient(180deg, #F0F7F6 0%, #E8F4F2 40%, #DCEEED 100%);
+  min-height: 100vh;
+}
+
+#mediterranean-navbar {
+  background-color: #FFFFFF;
+  border-bottom: 2px solid #2A9D8F;
+  padding: 0.8rem 2rem;
+}
+
+.navbar-logo {
+  height: 60px;
+  filter: none;
+}
+
+.pf-v5-c-login__main-header {
+  border-top: 4px solid #2A9D8F;
+}
+
+.login-pf-page .card-pf {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title {
+  color: #1A5653;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+#kc-login {
+  background-color: #2A9D8F;
+  border-color: #2A9D8F;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+}
+
+#kc-login:hover {
+  background-color: #238B7E;
+  border-color: #238B7E;
+}
+
+.pf-v5-c-form__label-text {
+  color: #333333;
+  font-weight: 500;
+}
+
+.pf-v5-c-login__main-footer-band {
+  border-top: 1px solid #E0E0E0;
+}
+
+#mediterranean-info-panel {
+  color: #1A5653;
+}
+
+#mediterranean-info-panel h2 {
+  color: #1A5653;
+  font-size: 1.5rem;
+}
+
+.info-icon {
+  border-color: #2A9D8F;
+  color: #2A9D8F;
+}
+
+.info-text strong {
+  color: #1A5653;
+}
+
+.info-text span {
+  color: #5A7D7B;
+}
+
+.mediterranean-page-footer {
+  background-color: rgba(42, 157, 143, 0.1);
+  border-top: 1px solid rgba(42, 157, 143, 0.2);
+}
+
+.mediterranean-page-footer span {
+  color: #5A7D7B;
+}
+
+#kc-header-wrapper {
+  color: #1A5653;
+}
+
+div.kc-logo-text {
+  background-image: url('../img/mediterranean-health-logo.svg');
+}
+
+a, a:visited {
+  color: #2A9D8F;
+}
+
+a:hover {
+  color: #238B7E;
+}

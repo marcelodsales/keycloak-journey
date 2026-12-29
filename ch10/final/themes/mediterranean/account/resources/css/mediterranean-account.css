@@ -1,0 +1,45 @@
+.pf-v5-c-page {
+  --pf-v5-c-page--BackgroundColor: #1A3A5C;
+}
+
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--BackgroundColor: #0F2337;
+  border-bottom: 2px solid #E8A838;
+}
+
+.pf-v5-c-brand,
+.pf-v5-c-masthead img,
+.pf-v5-c-masthead__brand img {
+  height: 55px !important;
+}
+
+.pf-v5-c-nav__link {
+  color: #FFFFFF;
+}
+
+.pf-v5-c-nav__link:hover {
+  color: #E8A838;
+}
+
+.pf-v5-c-nav__link.pf-m-current {
+  color: #E8A838;
+  border-left-color: #E8A838;
+}
+
+.pf-v5-c-page__main-section {
+  --pf-v5-c-page__main-section--BackgroundColor: #FFFFFF;
+  border-radius: 8px;
+  margin: 1rem;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  background-color: #E8A838;
+  border-color: #E8A838;
+  color: #1A3A5C;
+  font-weight: 700;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  background-color: #D49730;
+  border-color: #D49730;
+}
