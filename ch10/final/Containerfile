@@ -1,0 +1,7 @@
+FROM quay.io/keycloak/keycloak:26.8.2
+
+COPY --chown=keycloak:keycloak providers/mediterranean-theme.jar /opt/keycloak/providers/mediterranean-theme.jar
+COPY --chown=keycloak:keycloak providers/mediterranean-health-theme.jar /opt/keycloak/providers/mediterranean-health-theme.jar
+COPY --chown=keycloak:keycloak providers/insurance-user-storage-1.0.0.jar /opt/keycloak/providers/insurance-user-storage-1.0.0.jar
+
+RUN /opt/keycloak/bin/kc.sh build --db=postgres --health-enabled=true --metrics-enabled=true
