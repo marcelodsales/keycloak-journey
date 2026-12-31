@@ -1,0 +1,61 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: mediterranean-kc
+  namespace: mediterranean-prod
+spec:
+  instances: 2
+  image: registry.mediterranean.internal/keycloak/keycloak-mediterranean:26.8.2
+  db:
+    vendor: postgres
+    host: keycloak-db-rw.mediterranean-prod.svc.cluster.local
+    poolInitialSize: 30
+    poolMinSize: 30
+    poolMaxSize: 30
+    usernameSecret:
+      name: keycloak-db-secret
+      key: username
+    passwordSecret:
+      name: keycloak-db-secret
+      key: password
+  http:
+    tlsSecret: keycloak-tls-secret
+  ingress:
+    enabled: false
+  proxy:
+    headers: xforwarded
+  truststores:
+    corporate-ca:
+      secret:
+        name: corporate-ca-pem
+    cnpg-ca:
+      secret:
+        name: keycloak-db-ca
+  hostname:
+    hostname: https://auth.mediterranean.com
+    admin: https://auth-admin.mediterranean.internal
+  additionalOptions:
+    - name: proxy-trusted-addresses
+      value: "10.42.0.0/16"
+    - name: shutdown-delay
+      value: "16"
+    - name: http-max-queued-requests
+      value: "1000"
+    - name: log-level
+      value: "info"
+    - name: log-console-output
+      value: "json"
+    - name: db-tls-mode
+      value: "verify-server"
+    - name: metrics-enabled
+      value: "true"
+  networkPolicy:
+    enabled: true
+    https:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ingress-nginx
+    management:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring

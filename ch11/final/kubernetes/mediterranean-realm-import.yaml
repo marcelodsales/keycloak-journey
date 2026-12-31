@@ -1,0 +1,14 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: KeycloakRealmImport
+metadata:
+  name: mediterranean-realm
+  namespace: mediterranean-prod
+spec:
+  keycloakCRName: mediterranean-kc
+  realm:
+    # Paste the JSON content from the Partial Export here.
+    # Export from: Realm Settings > Action > Partial export
+    # Check: Export groups and roles, Export clients
+    # Note: Partial export does not include client secrets,
+    # user passwords, or signing keys. Reconfigure these
+    # manually in the production Admin Console.

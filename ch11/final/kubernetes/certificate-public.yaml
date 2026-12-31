@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: keycloak-tls
+  namespace: mediterranean-prod
+spec:
+  secretName: keycloak-tls-secret
+  issuerRef:
+    name: mediterranean-ca-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - auth.mediterranean.com
